@@ -205,11 +205,11 @@
         veri.forEach((v, k) => sira[k % 2].push(v));
         sira.forEach((liste, r) => {
           let toplam = 0; liste.forEach(v => { toplam += (v.u.__w || 120) + 12; });
-          const genis = Math.max(toplam, W + 40);
+          const genis = Math.max(toplam, W + 200);
           let x = 0;
           liste.forEach(v => {
             const w = (v.u.__w || 120) + 12;
-            let px = (x - s * (r ? 22 : 30) + (r ? 60 : 0)) % genis; if (px < 0) px += genis; px -= w;
+            let px = (x - s * (r ? 22 : 30) + (r ? 60 : 0)) % genis; if (px < 0) px += genis; px -= 180;
             const py = r * 44 + Math.sin(s * 1.4 + v.ph) * 3;
             const on = v.u.classList.contains('one');
             v.u.style.transform = `translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0) scale(${on ? 1.04 : .94})`;

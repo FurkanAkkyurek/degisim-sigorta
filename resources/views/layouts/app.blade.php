@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/site.css') }}?v=1.2.0">
+    <link rel="stylesheet" href="{{ asset('css/site.css') }}?v=1.2.1">
 
     <script type="application/ld+json">
     {!! json_encode([
@@ -68,7 +68,7 @@
         <a href="{{ route('iletisim') }}#teklif" class="mc-teklif">Teklif al</a>
     </nav>
 
-    <script src="{{ asset('js/site.js') }}?v=1.2.0" defer></script>
+    <script src="{{ asset('js/site.js') }}?v=1.2.1" defer></script>
     @stack('scripts')
 </body>
 </html>

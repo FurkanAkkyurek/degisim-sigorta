@@ -564,8 +564,8 @@ a.i-kart:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(11,4
 /* mobil menü üst barın dışında (#16) */
 .mobil-menu{display:none}
 @media (max-width:860px){
-  .mobil-menu{display:block;position:fixed;inset:0;z-index:45;padding:88px 0 110px;background:var(--l900);color:#fff;overflow:auto;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .35s ease,transform .45s var(--ease-o),visibility 0s .45s;clip-path:none}
-  .menu-acik .mobil-menu{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease,transform .45s var(--ease-o),visibility 0s}
+  .mobil-menu{display:block;position:fixed;inset:0;z-index:45;padding:88px 0 110px;background:var(--l900);color:#fff;overflow:auto;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .2s ease,transform .3s var(--ease-o),visibility 0s .3s;clip-path:none}
+  .menu-acik .mobil-menu{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .3s var(--ease-o),visibility 0s}
   .menu-acik .ust{background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:none!important}
   .mobil-branslar a{display:flex;align-items:center;gap:12px;font-size:1.3rem}
   .mobil-branslar .ikon{width:22px;height:22px;color:var(--vurgu)}
