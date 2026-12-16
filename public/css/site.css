@@ -1331,3 +1331,47 @@ html.menu-acik .sayfa-acik .ust .logo{color:#fff}
 .bento-kart:last-child p{max-width:560px}
 @media (max-width:1080px){ .bento-kart:last-child{grid-column:span 2} }
 @media (max-width:620px){ .bento-kart:last-child{grid-column:auto} }
+
+/* ---------- v1.3.2 revizyon ---------- */
+html,body{overflow-x:clip}
+.dugme{white-space:nowrap}
+@media (max-width:1080px){
+  .sss-kap,.hasar-ozet-ic{grid-template-columns:minmax(0,1fr);gap:30px}
+  .sss-kap>div:first-child{position:static}
+}
+.sss-kap>*,.hasar-ozet-ic>*,.cta-ic>*,.rehber-ic>*{min-width:0}
+@media (max-width:620px){
+  .sss-soru{gap:12px;padding:18px 16px}
+  .sss-soru i{width:30px;height:30px}
+  .sss-cevap p{padding:0 18px 18px 18px}
+  .sss-kat{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}
+  .sss-kat::-webkit-scrollbar{display:none}
+  .sss-kat button{flex:none}
+  .sss-destek .dugme{margin:4px 6px 0 0}
+}
+.hasar-mini b{flex:none}
+/* mobilde kaza sahnesi çarpışmaya yakınlaşır */
+@media (max-width:620px){
+  .hasar-sahne,.hasar-bas-sahne{overflow:hidden;padding:0}
+  .hasar-sahne .kaza,.hasar-bas-sahne .kaza{overflow:hidden;border-radius:24px}
+  .hasar-sahne .kaza-svg,.hasar-bas-sahne .kaza-svg{width:135%;max-width:none;margin-left:-17.5%}
+}
+/* soru işareti */
+.soru-ikon{width:150px;margin-top:28px}
+.soru-ikon svg{display:block;width:100%;height:auto;overflow:visible}
+.si-balon{fill:var(--marka);animation:siSalla 4s ease-in-out infinite;transform-origin:40% 100%}
+.si-isaret{fill:none;stroke:var(--vurgu);stroke-width:9;stroke-linecap:round;stroke-dasharray:80;stroke-dashoffset:80}
+.soru-ikon.gorundu .si-isaret{animation:siCiz 1.2s .3s var(--ease-o) forwards}
+.si-nokta{fill:var(--vurgu);opacity:0}
+.soru-ikon.gorundu .si-nokta{animation:siNokta .5s 1.3s forwards, siZipla 2.4s 2s ease-in-out infinite}
+.si-yildiz{fill:var(--altin);animation:siParla 2.4s ease-in-out infinite}
+.si-y2{animation-delay:.6s}.si-y3{animation-delay:1.2s}
+@keyframes siSalla{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg) translateY(-4px)}}
+@keyframes siCiz{to{stroke-dashoffset:0}}
+@keyframes siNokta{to{opacity:1}}
+@keyframes siZipla{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes siParla{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
+.si-yildiz{transform-box:fill-box;transform-origin:center}
+.si-nokta{transform-box:fill-box}
+@media (max-width:620px){ .soru-ikon{width:96px;margin-top:18px} }
+@media (prefers-reduced-motion:reduce){ .soru-ikon *{animation:none!important;stroke-dashoffset:0!important;opacity:1!important} }

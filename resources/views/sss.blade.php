@@ -8,6 +8,7 @@
         <div>
             <p class="ust-baslik" data-belir>{{ count(config('sss')) }} soru</p>
             <h2 class="buyuk" data-kelime>Teklif, poliçe ve hasar.</h2>
+            @include('partials.soru-ikon')
             <a href="#teklif" class="dugme" data-belir>Teklif iste <span class="ok">→</span></a>
         </div>
         @include('partials.sss-liste', ['sorular' => config('sss')])

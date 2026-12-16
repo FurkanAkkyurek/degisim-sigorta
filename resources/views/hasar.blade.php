@@ -121,6 +121,7 @@
         <div>
             <p class="ust-baslik" data-belir>Sorular</p>
             <h2 class="buyuk" data-kelime>Hasarla ilgili sık sorulanlar.</h2>
+            @include('partials.soru-ikon')
         </div>
         @include('partials.sss-liste', ['sorular' => [
             ['k' => 'hasar', 's' => 'Kaza sonrası aracımı hangi servise götürmeliyim?', 'c' => 'Kasko poliçenizin servis seçeneğine göre değişir (anlaşmalı ya da dilediğiniz servis). Bizi arayın; poliçenize uygun servisleri söyleyelim.'],

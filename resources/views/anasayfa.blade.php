@@ -124,6 +124,7 @@
         <div>
             <p class="ust-baslik" data-belir>Sık sorulanlar</p>
             <h2 class="buyuk" data-kelime>Aklınıza takılanlar.</h2>
+            @include('partials.soru-ikon')
             <p class="bolum-aciklama" data-belir>Arayın, kategoriye göre süzün. Cevabı bulamazsanız bir mesaj uzağınızdayız.</p>
             <div class="sss-destek" data-belir>
                 <b>Sorunuz listede yok mu?</b>

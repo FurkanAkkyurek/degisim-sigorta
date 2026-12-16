@@ -24,7 +24,7 @@
 <section class="bolum">
     <div class="kap ikili hak-hikaye">
         <figure class="hak-foto" data-belir data-perde>
-            <img src="{{ gorsel('ekip', 1400) }}" alt="Değişim Sigorta ofisi" data-paralaks>
+            <img src="{{ gorsel('danisman', 1400) }}" alt="Sigorta danışmanı ile görüşme" data-paralaks>
             <figcaption class="biz-rozet"><b>Kirişçi, Karaman</b><span>Mezbaha Cd. No: 27/A</span></figcaption>
         </figure>
         <div class="yazi" data-belir>

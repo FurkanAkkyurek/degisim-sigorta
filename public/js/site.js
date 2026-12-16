@@ -58,11 +58,18 @@
   $$('.mini-takvim i').forEach((x, n) => x.style.setProperty('--i', n));
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
-    const el = e.target; el.classList.add('gorundu'); io.unobserve(el);
+    const t = e.target; io.unobserve(t);
+    if (t.__perde) { t.__perde.forEach(p => p.classList.add('gorundu')); if (!t.matches('[data-belir],[data-kelime],[data-rulo]')) return; }
+    const el = t; el.classList.add('gorundu');
     if (el.matches('[data-rulo]')) ruloCevir(el);
     $$('[data-rulo]', el).forEach(ruloCevir);
   }), { threshold: .04, rootMargin: '0px 0px 8% 0px' });
-  const izle = () => $$('[data-belir],[data-kelime],[data-rulo],[data-perde]').forEach(el => { if (!el.closest('.giris-metin,.sayfa-bas-ic') ) io.observe(el); });
+  const izle = () => $$('[data-belir],[data-kelime],[data-rulo],[data-perde]').forEach(el => {
+    if (el.closest('.giris-metin,.sayfa-bas-ic')) return;
+    // perdeli öğe kendini kırptığı için görünürlüğü üst öğesinden izlenir
+    if (el.matches('[data-perde]') && el.parentElement) { const u = el.parentElement; (u.__perde = u.__perde || []).push(el); io.observe(u); return; }
+    io.observe(el);
+  });
 
   /* ---------- 5. Yükleyici → sahne ---------- */
   const basla = () => {
