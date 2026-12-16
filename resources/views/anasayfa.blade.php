@@ -56,9 +56,6 @@
     </div>
 </section>
 
-{{-- 3. NE YAPIYORUZ — nöron ağı --}}
-@include('partials.noron')
-
 {{-- 4. SİGORTALAR — 6 kart --}}
 <section class="bolum">
     <div class="kap">

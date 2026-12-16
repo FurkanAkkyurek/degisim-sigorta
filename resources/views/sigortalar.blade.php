@@ -50,6 +50,8 @@
     </div>
 </section>
 
+@include('partials.noron')
+
 <section class="bolum">
     <div class="kap">
         <div class="kartlar">

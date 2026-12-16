@@ -28,6 +28,5 @@
         </ul>
     </div>
 </section>
-@include('partials.noron')
 @include('partials.yorumlar')
 @endsection
