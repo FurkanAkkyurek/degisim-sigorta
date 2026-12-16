@@ -1,4 +1,5 @@
-<div class="harita" data-harita data-lat="{{ config('firma.lat') }}" data-lng="{{ config('firma.lng') }}">
+<div class="harita" data-harita data-lat="{{ config('firma.lat') }}" data-lng="{{ config('firma.lng') }}" data-yorunge="1" data-balon="Buradayız!">
+    <template data-ikon-sablon="car">@include('partials.ikon', ['ad' => 'car'])</template><template data-ikon-sablon="house">@include('partials.ikon', ['ad' => 'house'])</template><template data-ikon-sablon="heart">@include('partials.ikon', ['ad' => 'heart'])</template><template data-ikon-sablon="shop">@include('partials.ikon', ['ad' => 'shop'])</template>
     <div class="harita-alan" id="harita"></div>
     <div class="harita-kart">
         @include('partials.logo-isaret')

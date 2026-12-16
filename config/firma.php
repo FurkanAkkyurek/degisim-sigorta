@@ -40,6 +40,9 @@ return [
         ['Pazar', 'Kapalı'],
     ],
 
+    // Açık/kapalı rozeti için: haftanın günü (1=Pzt … 7=Paz) => [açılış, kapanış]
+    'saat_kural' => [1 => ['08:30', '18:00'], 2 => ['08:30', '18:00'], 3 => ['08:30', '18:00'], 4 => ['08:30', '18:00'], 5 => ['08:30', '18:00'], 6 => ['09:00', '13:00']],
+
     // Teklif formları bu adrese e-posta olarak gönderilir (MAIL_* ayarları yapılmışsa).
     // Her durumda storage/app/teklifler.jsonl dosyasına da kaydedilir.
     'teklif_eposta' => env('TEKLIF_EPOSTA', ''),

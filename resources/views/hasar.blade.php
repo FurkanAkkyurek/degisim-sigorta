@@ -3,7 +3,21 @@
 @section('aciklama', 'Trafik kazası, konut hasarı, deprem ve sağlık giderlerinde adım adım ne yapmanız gerektiği. Değişim Sigorta hasar hattı: 444 88 49.')
 
 @section('icerik')
-@include('partials.sayfa-bas', ['baslik' => 'Hasar anında ne yapmalıyım?', 'alt' => 'Sakin olun, bizi arayın. Dosyayı birlikte açar, süreci sonuna kadar takip ederiz.'])
+<section class="sayfa-bas hasar-bas">
+    <svg class="ipek" data-ipek viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="kap hasar-bas-ic">
+        <div class="sayfa-bas-ic">
+            <nav class="iz" aria-label="Sayfa yolu" data-giris="1"><a href="{{ route('anasayfa') }}">Ana sayfa</a><span>/</span><b>Hasar destek</b></nav>
+            <h1 class="dev dev-orta" data-kelime>Hasar anında ne yapmalıyım?</h1>
+            <p class="giris-alt" data-giris="3">Sakin olun, bizi arayın. Dosyayı birlikte açar, eksper ve servis sürecini sonuna kadar takip ederiz.</p>
+            <div class="giris-dugmeler" data-giris="4">
+                <a href="tel:{{ config('firma.telefon_link') }}" class="dugme dugme-altin">Hasar hattı · {{ config('firma.telefon') }}</a>
+                @if (config('firma.whatsapp'))<a href="https://wa.me/{{ config('firma.whatsapp') }}" target="_blank" rel="noopener" class="dugme dugme-wa">@include('partials.wa-ikon') Fotoğraf gönder</a>@endif
+            </div>
+        </div>
+        <div class="hasar-bas-sahne" data-giris="3">@include('partials.kaza')</div>
+    </div>
+</section>
 
 <section class="hasar-acil">
     <div class="kap hasar-acil-ic">
@@ -73,15 +87,45 @@
 </section>
 
 <section class="bolum bolum-beyaz">
+    <div class="kap">
+        <div class="bolum-bas bolum-bas-yatay">
+            <div><p class="ust-baslik" data-belir>Dosya süreci</p><h2 class="buyuk" data-kelime>Hasar dosyanız nasıl ilerler?</h2></div>
+            <p class="bolum-aciklama bolum-aciklama-sag" data-belir>Her adımda sizi arar, nerede olduğunu söyleriz. Siz yalnızca aracınızı ya da evinizi düşünün.</p>
+        </div>
+        <ol class="surec" data-surec data-belir>
+            <li><span class="s-ikon">@include('partials.ikon', ['ad' => 'shield'])</span><b>İhbar</b><small>Hasarı birlikte bildiririz</small></li>
+            <li><span class="s-ikon">@include('partials.ikon', ['ad' => 'house'])</span><b>Eksper</b><small>Ekspertiz randevusunu ayarlarız</small></li>
+            <li><span class="s-ikon">@include('partials.ikon', ['ad' => 'car'])</span><b>Onarım</b><small>Servis ve evrakı takip ederiz</small></li>
+            <li><span class="s-ikon">@include('partials.ikon', ['ad' => 'heart'])</span><b>Ödeme</b><small>Dosya kapanana kadar yanınızdayız</small></li>
+        </ol>
+    </div>
+</section>
+
+<section class="bolum">
+    <div class="kap canta-kap">
+        <div>
+            <p class="ust-baslik" data-belir>Kontrol listesi</p>
+            <h2 class="buyuk" data-kelime>Aracınızda bulunsun.</h2>
+            <p class="bolum-aciklama" data-belir>Kaza anında aradığınızı hızlı bulun. İşaretledikleriniz bu cihazda hatırlanır.</p>
+        </div>
+        <ul class="canta" data-canta data-belir>
+            @foreach (['Boş kaza tespit tutanağı', 'Ruhsat ve ehliyet', 'Poliçe numarası (telefonunuzda)', 'Reflektör ve yelek', 'Şarjlı telefon ve 444 88 49 kayıtlı', 'İlk yardım çantası', 'Yangın söndürücü', 'Kalem'] as $m)
+                <li><label><input type="checkbox" data-canta-oge="{{ $loop->index }}"><span class="c-kutu"></span>{{ $m }}</label></li>
+            @endforeach
+        </ul>
+    </div>
+</section>
+
+<section class="bolum bolum-beyaz">
     <div class="kap sss-kap">
         <div>
             <p class="ust-baslik" data-belir>Sorular</p>
             <h2 class="buyuk" data-kelime>Hasarla ilgili sık sorulanlar.</h2>
         </div>
         @include('partials.sss-liste', ['sorular' => [
-            ['s' => 'Kaza sonrası aracımı hangi servise götürmeliyim?', 'c' => 'Kasko poliçenizin servis seçeneğine göre değişir (anlaşmalı ya da dilediğiniz servis). Bizi arayın; poliçenize uygun servisleri söyleyelim.'],
-            ['s' => 'Karşı taraf kusurluysa ne olur?', 'c' => 'Hasarınız karşı tarafın trafik sigortasından karşılanır. Kasko poliçeniz varsa önce kaskodan ödenip karşı tarafa rücu edilebilir. Hangisinin sizin için uygun olduğunu birlikte değerlendiririz.'],
-            ['s' => 'Hasar dosyam ne zaman sonuçlanır?', 'c' => 'Eksper raporu ve evrakların tamamlanmasına bağlıdır. Dosyanızı sigorta şirketi nezdinde biz takip eder, her aşamada size haber veririz.'],
+            ['k' => 'hasar', 's' => 'Kaza sonrası aracımı hangi servise götürmeliyim?', 'c' => 'Kasko poliçenizin servis seçeneğine göre değişir (anlaşmalı ya da dilediğiniz servis). Bizi arayın; poliçenize uygun servisleri söyleyelim.'],
+            ['k' => 'hasar', 's' => 'Karşı taraf kusurluysa ne olur?', 'c' => 'Hasarınız karşı tarafın trafik sigortasından karşılanır. Kasko poliçeniz varsa önce kaskodan ödenip karşı tarafa rücu edilebilir. Hangisinin sizin için uygun olduğunu birlikte değerlendiririz.'],
+            ['k' => 'hasar', 's' => 'Hasar dosyam ne zaman sonuçlanır?', 'c' => 'Eksper raporu ve evrakların tamamlanmasına bağlıdır. Dosyanızı sigorta şirketi nezdinde biz takip eder, her aşamada size haber veririz.'],
         ]])
     </div>
 </section>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-kok="/degisim-sigorta/">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +8,8 @@
     <link rel="canonical" href="https://degisimsigorta.com.tr/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="tr_TR">
+    <link rel="alternate" hreflang="tr" href="https://furkanakkyurek.github.io/degisim-sigorta/">
+    <link rel="alternate" hreflang="en" href="https://furkanakkyurek.github.io/degisim-sigorta/en/">
     <meta property="og:site_name" content="Değişim Sigorta">
     <meta property="og:title" content="Değişim Sigorta | Karaman Sigorta Acentesi — Trafik, Kasko, DASK, Sağlık">
     <meta property="og:image" content="img/yol.jpg">
@@ -18,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/site.css?v=1.2.2">
+    <link rel="stylesheet" href="css/site.css?v=1.3.0">
 
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"InsuranceAgency","name":"Karaman Değişim Sigorta ve Aracılık Hizmetleri","alternateName":"Değişim Sigorta","telephone":"444 88 49","url":"/","image":"img/yol.jpg","address":{"@type":"PostalAddress","streetAddress":"Kirişçi Mah., Mezbaha Cd. No: 27/A","addressLocality":"Karaman","postalCode":"70100","addressCountry":"TR"},"geo":{"@type":"GeoCoordinates","latitude":37.184151,"longitude":33.222481},"sameAs":["https://www.instagram.com/degisimsigortaa/"]}    </script>
@@ -37,7 +39,8 @@
     <span class="logo-yazi"><b>DEĞİŞİM</b><i>SİGORTA</i></span>
 </a>
 
-        <nav class="menu" aria-label="Ana menü">
+        <nav class="menu" aria-label="Ana menü" data-menu>
+            <span class="menu-isaret" aria-hidden="true"></span>
             <div class="menu-acilir">
                 <a href="sigortalar.html" class="">Sigortalar <svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
                 <div class="mega">
@@ -69,7 +72,8 @@
         </nav>
 
         <div class="ust-sag">
-            <a href="tel:4448849" class="ust-tel"><span class="nokta"></span>444 88 49</a>
+            <span class="dil-sec"><a href="#" class="secili" lang="tr">TR</a><a href="#" lang="en">EN</a></span>
+            <a href="tel:4448849" class="ust-tel"><span class="ust-tel-ikon"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small>Hemen arayın</small>444 88 49</span></a>
             <a href="iletisim.html#teklif" class="dugme dugme-kucuk">Teklif al</a>
             <button class="menu-ac" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobil-menu" data-menu-ac><i></i><i></i></button>
         </div>
@@ -220,108 +224,126 @@ Nakliyat Sigortası</a>
                 <p class="ust-baslik" data-belir>Sigortalar</p>
                 <h2 class="buyuk" data-kelime>En çok tercih edilenler.</h2>
             </div>
-            <a href="sigortalar.html" class="dugme dugme-acik" data-belir>Tüm Sigorta Çözümleri <span class="ok">→</span></a>
+            <p class="bolum-aciklama bolum-aciklama-sag" data-belir>Karaman'da en çok yaptırılan altı poliçe. Kartın üzerine gelin, neleri kapsadığını görün.</p>
         </div>
-        <div class="kartlar">
-                            <article class="kart" data-belir data-egim>
-    <a href="sigorta-trafik.html" class="kart-gorsel" tabindex="-1" aria-hidden="true">
-        <img src="img/trafik.jpg" alt="" loading="lazy">
-        <span class="kart-ikon"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M8.5 12l2.4 2.4L15.5 10"/></svg>
+        <div class="bento">
+                    <article class="bento-kart bento-buyuk" data-belir data-egim>
+            <img src="img/kasko.jpg" alt="" loading="lazy">
+            <div class="bento-ust">
+                <span class="bento-ikon"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V12l1.6-4.2A2 2 0 0 1 8.5 6.5h7a2 2 0 0 1 1.9 1.3L19 12v4"/><path d="M3.5 12h17v4.5h-17z"/><circle cx="7.5" cy="17" r="1.6"/><circle cx="16.5" cy="17" r="1.6"/></svg>
 </span>
-        <span class="kart-etiket">Zorunlu</span>
-    </a>
-    <div class="kart-govde">
-        <h3><a href="sigorta-trafik.html" class="kart-baslik">Trafik Sigortası</a></h3>
-        <p>Zorunlu mali sorumluluk. Karşı tarafa verilen zararı karşılar.</p>
-        <div class="kart-dugmeler">
-            <a href="iletisim.html?brans=trafik#teklif" data-brans="trafik" class="kart-teklif">Teklif al</a>
-            <a href="sigorta-trafik.html" class="kart-ok" aria-label="Trafik Sigortası ayrıntıları">→</a>
-        </div>
-    </div>
-</article>
-                            <article class="kart" data-belir data-egim>
-    <a href="sigorta-kasko.html" class="kart-gorsel" tabindex="-1" aria-hidden="true">
-        <img src="img/kasko.jpg" alt="" loading="lazy">
-        <span class="kart-ikon"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V12l1.6-4.2A2 2 0 0 1 8.5 6.5h7a2 2 0 0 1 1.9 1.3L19 12v4"/><path d="M3.5 12h17v4.5h-17z"/><circle cx="7.5" cy="17" r="1.6"/><circle cx="16.5" cy="17" r="1.6"/></svg>
+                <span class="bento-etiket">Araç</span>
+            </div>
+            <div class="bento-alt">
+                <span class="bento-no">01</span>
+                <h3><a href="sigorta-kasko.html" class="bento-baslik">Kasko</a></h3>
+                <p>Kendi aracınızı kaza, hırsızlık, yangın ve doğal afetlere karşı korur.</p>
+                <ul class="bento-kapsam">
+                    <li>Çarpma, çarpışma ve devrilme</li><li>Hırsızlık ve hırsızlık girişimi</li><li>Yangın, sel, dolu ve deprem (seçime bağlı)</li>                </ul>
+                <div class="bento-dugmeler">
+                    <a href="iletisim.html?brans=kasko#teklif" data-brans="kasko" class="dugme dugme-altin dugme-kucuk">Teklif al</a>
+                    <a href="sigorta-kasko.html" class="bento-ok" aria-label="Kasko ayrıntıları">→</a>
+                </div>
+            </div>
+        </article>
+                    <article class="bento-kart " data-belir data-egim>
+            <img src="img/trafik.jpg" alt="" loading="lazy">
+            <div class="bento-ust">
+                <span class="bento-ikon"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M8.5 12l2.4 2.4L15.5 10"/></svg>
 </span>
-        <span class="kart-etiket">Araç</span>
-    </a>
-    <div class="kart-govde">
-        <h3><a href="sigorta-kasko.html" class="kart-baslik">Kasko</a></h3>
-        <p>Kendi aracınızı kaza, hırsızlık, yangın ve doğal afetlere karşı korur.</p>
-        <div class="kart-dugmeler">
-            <a href="iletisim.html?brans=kasko#teklif" data-brans="kasko" class="kart-teklif">Teklif al</a>
-            <a href="sigorta-kasko.html" class="kart-ok" aria-label="Kasko ayrıntıları">→</a>
-        </div>
-    </div>
-</article>
-                            <article class="kart" data-belir data-egim>
-    <a href="sigorta-dask.html" class="kart-gorsel" tabindex="-1" aria-hidden="true">
-        <img src="img/dask.jpg" alt="" loading="lazy">
-        <span class="kart-ikon"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5"/><path d="M6 10v9h12v-9"/><path d="M12.5 7.5L11 11l2 2-1.5 3"/><path d="M2 21h3l1.5-2 2 3 2-3 2 3 2-3 1.5 2h4"/></svg>
+                <span class="bento-etiket">Zorunlu</span>
+            </div>
+            <div class="bento-alt">
+                <span class="bento-no">02</span>
+                <h3><a href="sigorta-trafik.html" class="bento-baslik">Trafik Sigortası</a></h3>
+                <p>Zorunlu mali sorumluluk. Karşı tarafa verilen zararı karşılar.</p>
+                <ul class="bento-kapsam">
+                    <li>Karşı araçta ve eşyada oluşan maddi zararlar</li><li>Kazada yaralanma, sakatlık ve vefat teminatları</li><li>Tedavi giderleri</li>                </ul>
+                <div class="bento-dugmeler">
+                    <a href="iletisim.html?brans=trafik#teklif" data-brans="trafik" class="dugme dugme-altin dugme-kucuk">Teklif al</a>
+                    <a href="sigorta-trafik.html" class="bento-ok" aria-label="Trafik Sigortası ayrıntıları">→</a>
+                </div>
+            </div>
+        </article>
+                    <article class="bento-kart " data-belir data-egim>
+            <img src="img/dask.jpg" alt="" loading="lazy">
+            <div class="bento-ust">
+                <span class="bento-ikon"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5"/><path d="M6 10v9h12v-9"/><path d="M12.5 7.5L11 11l2 2-1.5 3"/><path d="M2 21h3l1.5-2 2 3 2-3 2 3 2-3 1.5 2h4"/></svg>
 </span>
-        <span class="kart-etiket">Zorunlu</span>
-    </a>
-    <div class="kart-govde">
-        <h3><a href="sigorta-dask.html" class="kart-baslik">DASK</a></h3>
-        <p>Zorunlu deprem sigortası. Konutunuzu depreme karşı güvenceye alır.</p>
-        <div class="kart-dugmeler">
-            <a href="iletisim.html?brans=dask#teklif" data-brans="dask" class="kart-teklif">Teklif al</a>
-            <a href="sigorta-dask.html" class="kart-ok" aria-label="DASK ayrıntıları">→</a>
-        </div>
-    </div>
-</article>
-                            <article class="kart" data-belir data-egim>
-    <a href="sigorta-konut.html" class="kart-gorsel" tabindex="-1" aria-hidden="true">
-        <img src="img/konut.jpg" alt="" loading="lazy">
-        <span class="kart-ikon"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg>
+                <span class="bento-etiket">Zorunlu</span>
+            </div>
+            <div class="bento-alt">
+                <span class="bento-no">03</span>
+                <h3><a href="sigorta-dask.html" class="bento-baslik">DASK</a></h3>
+                <p>Zorunlu deprem sigortası. Konutunuzu depreme karşı güvenceye alır.</p>
+                <ul class="bento-kapsam">
+                    <li>Deprem ve deprem kaynaklı yangın</li><li>Deprem kaynaklı patlama, tsunami ve yer kayması</li><li>Binanın temel, ana duvar, çatı ve merdivenleri</li>                </ul>
+                <div class="bento-dugmeler">
+                    <a href="iletisim.html?brans=dask#teklif" data-brans="dask" class="dugme dugme-altin dugme-kucuk">Teklif al</a>
+                    <a href="sigorta-dask.html" class="bento-ok" aria-label="DASK ayrıntıları">→</a>
+                </div>
+            </div>
+        </article>
+                    <article class="bento-kart " data-belir data-egim>
+            <img src="img/konut.jpg" alt="" loading="lazy">
+            <div class="bento-ust">
+                <span class="bento-ikon"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg>
 </span>
-        <span class="kart-etiket">Ev</span>
-    </a>
-    <div class="kart-govde">
-        <h3><a href="sigorta-konut.html" class="kart-baslik">Konut Sigortası</a></h3>
-        <p>Eviniz ve eşyalarınız için yangın, su baskını ve hırsızlık güvencesi.</p>
-        <div class="kart-dugmeler">
-            <a href="iletisim.html?brans=konut#teklif" data-brans="konut" class="kart-teklif">Teklif al</a>
-            <a href="sigorta-konut.html" class="kart-ok" aria-label="Konut Sigortası ayrıntıları">→</a>
-        </div>
-    </div>
-</article>
-                            <article class="kart" data-belir data-egim>
-    <a href="sigorta-saglik.html" class="kart-gorsel" tabindex="-1" aria-hidden="true">
-        <img src="img/saglik.jpg" alt="" loading="lazy">
-        <span class="kart-ikon"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/><path d="M12 10v5M9.5 12.5h5"/></svg>
+                <span class="bento-etiket">Ev</span>
+            </div>
+            <div class="bento-alt">
+                <span class="bento-no">04</span>
+                <h3><a href="sigorta-konut.html" class="bento-baslik">Konut Sigortası</a></h3>
+                <p>Eviniz ve eşyalarınız için yangın, su baskını ve hırsızlık güvencesi.</p>
+                <ul class="bento-kapsam">
+                    <li>Yangın, yıldırım ve infilak</li><li>Dahili su ve sel baskını</li><li>Hırsızlık ve cam kırılması</li>                </ul>
+                <div class="bento-dugmeler">
+                    <a href="iletisim.html?brans=konut#teklif" data-brans="konut" class="dugme dugme-altin dugme-kucuk">Teklif al</a>
+                    <a href="sigorta-konut.html" class="bento-ok" aria-label="Konut Sigortası ayrıntıları">→</a>
+                </div>
+            </div>
+        </article>
+                    <article class="bento-kart " data-belir data-egim>
+            <img src="img/saglik.jpg" alt="" loading="lazy">
+            <div class="bento-ust">
+                <span class="bento-ikon"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/><path d="M12 10v5M9.5 12.5h5"/></svg>
 </span>
-        <span class="kart-etiket">Kişi</span>
-    </a>
-    <div class="kart-govde">
-        <h3><a href="sigorta-saglik.html" class="kart-baslik">Sağlık Sigortası</a></h3>
-        <p>Özel ve tamamlayıcı sağlık sigortası ile anlaşmalı hastanelerde tedavi.</p>
-        <div class="kart-dugmeler">
-            <a href="iletisim.html?brans=saglik#teklif" data-brans="saglik" class="kart-teklif">Teklif al</a>
-            <a href="sigorta-saglik.html" class="kart-ok" aria-label="Sağlık Sigortası ayrıntıları">→</a>
-        </div>
-    </div>
-</article>
-                            <article class="kart" data-belir data-egim>
-    <a href="sigorta-isyeri.html" class="kart-gorsel" tabindex="-1" aria-hidden="true">
-        <img src="img/isyeri.jpg" alt="" loading="lazy">
-        <span class="kart-ikon"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5V20h16V9.5"/><path d="M3 9.5L5 4h14l2 5.5a2.6 2.6 0 0 1-4.5 1.6 2.6 2.6 0 0 1-4.5 0 2.6 2.6 0 0 1-4.5 0A2.6 2.6 0 0 1 3 9.5z"/><path d="M9.5 20v-5h5v5"/></svg>
+                <span class="bento-etiket">Kişi</span>
+            </div>
+            <div class="bento-alt">
+                <span class="bento-no">05</span>
+                <h3><a href="sigorta-saglik.html" class="bento-baslik">Sağlık Sigortası</a></h3>
+                <p>Özel ve tamamlayıcı sağlık sigortası ile anlaşmalı hastanelerde tedavi.</p>
+                <ul class="bento-kapsam">
+                    <li>Yatarak tedavi ve ameliyat giderleri</li><li>Ayakta tedavi, tahlil ve görüntüleme (plana göre)</li><li>Tamamlayıcı sağlıkta SGK fark ücretleri</li>                </ul>
+                <div class="bento-dugmeler">
+                    <a href="iletisim.html?brans=saglik#teklif" data-brans="saglik" class="dugme dugme-altin dugme-kucuk">Teklif al</a>
+                    <a href="sigorta-saglik.html" class="bento-ok" aria-label="Sağlık Sigortası ayrıntıları">→</a>
+                </div>
+            </div>
+        </article>
+                    <article class="bento-kart " data-belir data-egim>
+            <img src="img/isyeri.jpg" alt="" loading="lazy">
+            <div class="bento-ust">
+                <span class="bento-ikon"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5V20h16V9.5"/><path d="M3 9.5L5 4h14l2 5.5a2.6 2.6 0 0 1-4.5 1.6 2.6 2.6 0 0 1-4.5 0 2.6 2.6 0 0 1-4.5 0A2.6 2.6 0 0 1 3 9.5z"/><path d="M9.5 20v-5h5v5"/></svg>
 </span>
-        <span class="kart-etiket">İşletme</span>
-    </a>
-    <div class="kart-govde">
-        <h3><a href="sigorta-isyeri.html" class="kart-baslik">İşyeri Sigortası</a></h3>
-        <p>Dükkân, ofis ve depolarınız için yangın, hırsızlık ve sorumluluk güvencesi.</p>
-        <div class="kart-dugmeler">
-            <a href="iletisim.html?brans=isyeri#teklif" data-brans="isyeri" class="kart-teklif">Teklif al</a>
-            <a href="sigorta-isyeri.html" class="kart-ok" aria-label="İşyeri Sigortası ayrıntıları">→</a>
-        </div>
+                <span class="bento-etiket">İşletme</span>
+            </div>
+            <div class="bento-alt">
+                <span class="bento-no">06</span>
+                <h3><a href="sigorta-isyeri.html" class="bento-baslik">İşyeri Sigortası</a></h3>
+                <p>Dükkân, ofis ve depolarınız için yangın, hırsızlık ve sorumluluk güvencesi.</p>
+                <ul class="bento-kapsam">
+                    <li>Bina, demirbaş, makine ve emtia</li><li>Yangın, deprem ve su baskını</li><li>Hırsızlık ve cam kırılması</li>                </ul>
+                <div class="bento-dugmeler">
+                    <a href="iletisim.html?brans=isyeri#teklif" data-brans="isyeri" class="dugme dugme-altin dugme-kucuk">Teklif al</a>
+                    <a href="sigorta-isyeri.html" class="bento-ok" aria-label="İşyeri Sigortası ayrıntıları">→</a>
+                </div>
+            </div>
+        </article>
     </div>
-</article>
-                    </div>
         <div class="tum-cozumler" data-belir>
-            <a href="sigortalar.html" class="dugme">Tüm Sigorta Çözümleri <span class="ok">→</span></a>
+            <a href="sigortalar.html" class="dugme" data-miknatis>Tüm Sigorta Çözümleri <span class="ok">→</span></a>
             <span>Hayat, inşaat ve nakliyat dahil 9 branş</span>
         </div>
     </div>
@@ -330,10 +352,27 @@ Nakliyat Sigortası</a>
 
 <section class="bolum bolum-beyaz">
     <div class="kap biz">
-        <figure class="biz-foto" data-belir data-perde>
-            <img src="img/ekip.jpg" alt="Değişim Sigorta ofisi" loading="lazy" data-paralaks>
-            <figcaption class="biz-rozet"><b>444 88 49</b><span>Telefon ve WhatsApp</span></figcaption>
-        </figure>
+        <div class="biz-anim" data-belir><div class="kiyas" data-kiyas aria-hidden="true">
+    <div class="kiyas-telefon">
+        <div class="kt-bas"><span class="kt-avatar"><svg class="isaret" viewBox="0 0 48 48" aria-hidden="true"><path d="M33.5 6.6A19 19 0 1 0 42.6 28c-2.6 6.6-9.6 10.7-16.8 9.4A13.4 13.4 0 0 1 15 21.6c1.5-6.6 8.2-10.9 14.9-9.6 3.2.6 5.9 2.4 7.6 5A17 17 0 0 0 33.5 6.6Z" fill="currentColor"/><path d="M26.6 18.4a6.6 6.6 0 1 0 6.9 8.3 9.6 9.6 0 0 1-8.7 1.9 5.2 5.2 0 0 1 1.8-10.2Z" fill="currentColor" opacity=".55"/></svg>
+</span><div><b>Değişim Sigorta</b><small>çevrimiçi</small></div></div>
+        <div class="kt-balon kt-giden"><span class="kt-foto"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V12l1.6-4.2A2 2 0 0 1 8.5 6.5h7a2 2 0 0 1 1.9 1.3L19 12v4"/><path d="M3.5 12h17v4.5h-17z"/><circle cx="7.5" cy="17" r="1.6"/><circle cx="16.5" cy="17" r="1.6"/></svg>
+</span>Ruhsat fotoğrafı<i>✓✓</i></div>
+        <div class="kt-balon kt-gelen">Teklifleriniz hazırlanıyor…</div>
+    </div>
+    <div class="kiyas-pano">
+        <div class="kp-ust"><span data-kiyas-brans>Kasko</span> teklifleri <em>örnek görünüm</em></div>
+        <ul class="kp-liste" data-kiyas-liste>
+                            <li data-kiyas-satir><span class="kp-logo">A</span><span class="kp-ad">Sigorta şirketi A</span><span class="kp-cubuk"><i></i></span><span class="kp-rozet">En uygun</span></li>
+                            <li data-kiyas-satir><span class="kp-logo">B</span><span class="kp-ad">Sigorta şirketi B</span><span class="kp-cubuk"><i></i></span><span class="kp-rozet">En uygun</span></li>
+                            <li data-kiyas-satir><span class="kp-logo">C</span><span class="kp-ad">Sigorta şirketi C</span><span class="kp-cubuk"><i></i></span><span class="kp-rozet">En uygun</span></li>
+                            <li data-kiyas-satir><span class="kp-logo">D</span><span class="kp-ad">Sigorta şirketi D</span><span class="kp-cubuk"><i></i></span><span class="kp-rozet">En uygun</span></li>
+                    </ul>
+        <div class="kp-alt"><span class="kp-kalkan"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M8.5 12l2.4 2.4L15.5 10"/></svg>
+</span>Aynı teminat, yan yana fiyat</div>
+    </div>
+</div>
+</div>
         <div class="biz-metin">
             <p class="ust-baslik" data-belir>Neden Değişim</p>
             <h2 class="buyuk" data-kelime>Size ne kazandırıyoruz?</h2>
@@ -387,22 +426,33 @@ Nakliyat Sigortası</a>
 </section>
 
 
-<section class="bolum bolum-beyaz">
+<section class="bolum yorum-bolum">
     <div class="kap yorum-kap">
         <div class="yorum-sol">
-            <p class="ust-baslik" data-belir>Müşteri yorumları</p>
-            <h2 class="buyuk" data-kelime>Bizi bir de onlardan dinleyin.</h2>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=Karaman+De%C4%9Fi%C5%9Fim+Sigorta+ve+Arac%C4%B1l%C4%B1k+Hizmetleri" target="_blank" rel="noopener" class="google-puan" data-belir>
-                <b data-sayac-ondalik="4,2">4,2</b>
-                <span class="yildizlar" style="--p: 84%" aria-label="5 üzerinden 4,2"></span>
-                <small>Google'da 9 yorum · Tümünü okuyun →</small>
-            </a>
+            <p class="ust-baslik" data-belir>Google yorumları</p>
+            <h2 class="buyuk" data-kelime>Memnun kaldıysanız, bize bir yıldız bırakın.</h2>
+            <p class="bolum-aciklama" data-belir>Yorumunuz bir dakikanızı alır ama Karaman'da sigorta arayan birinin doğru acenteyi bulmasını sağlar.</p>
+            <ol class="yorum-adim" data-belir>
+                <li><b>1</b><span>Aşağıdaki düğmeye dokunun</span></li>
+                <li><b>2</b><span>5 yıldızdan birini seçin</span></li>
+                <li><b>3</b><span>Deneyiminizi birkaç cümleyle yazın</span></li>
+            </ol>
+            <div class="giris-dugmeler" data-belir>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Karaman+De%C4%9Fi%C5%9Fim+Sigorta+ve+Arac%C4%B1l%C4%B1k+Hizmetleri" target="_blank" rel="noopener" class="dugme dugme-google" data-miknatis><span class="g-harf">G</span>Google'da yorum yaz <span class="ok">→</span></a>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Karaman+De%C4%9Fi%C5%9Fim+Sigorta+ve+Arac%C4%B1l%C4%B1k+Hizmetleri" target="_blank" rel="noopener" class="dugme dugme-acik">Yorumları okuyun</a>
+            </div>
         </div>
-        <div class="yorum-sag">
-                            <div class="yorum-bos" data-belir>
-                    <p>Değişim Sigorta'dan hizmet aldınız mı? Deneyiminizi Google'da paylaşın; yorumunuz başka Karamanlıların doğru poliçeyi seçmesine yardım eder.</p>
-                    <a href="https://www.google.com/maps/search/?api=1&amp;query=Karaman+De%C4%9Fi%C5%9Fim+Sigorta+ve+Arac%C4%B1l%C4%B1k+Hizmetleri" target="_blank" rel="noopener" class="dugme">Google'da yorum yaz <span class="ok">→</span></a>
+        <div class="yorum-sag" data-belir>
+            <div class="g-kart">
+                <div class="g-ust"><span class="g-logo">G</span><div><b>Karaman Değişim Sigorta</b><small>Google İşletme Profili</small></div></div>
+                <div class="g-puan"><b>4,2</b><span class="g-yildiz" data-yildiz-dolum><i style="--n: 1">★</i><i style="--n: 2">★</i><i style="--n: 3">★</i><i style="--n: 4">★</i><i style="--n: 5">★</i></span><small>9 yorum</small></div>
+                <div class="g-taslak">
+                    <span class="g-avatar">S</span>
+                    <div><span class="g-yildiz g-yildiz-kucuk"><i style="--n: 1">★</i><i style="--n: 2">★</i><i style="--n: 3">★</i><i style="--n: 4">★</i><i style="--n: 5">★</i></span><p data-yazi="Teklifleri karşılaştırıp anlattılar, kaskomu aynı gün yaptırdım. Teşekkürler!"></p></div>
                 </div>
+                <small class="g-not">Taslak örnek — sizin yorumunuz burada görünebilir.</small>
+                <div class="g-qr"><div data-qr="https://www.google.com/maps/search/?api=1&amp;query=Karaman+De%C4%9Fi%C5%9Fim+Sigorta+ve+Arac%C4%B1l%C4%B1k+Hizmetleri"></div><span>Ofisimizde misiniz? Kameranızla okutun, doğrudan yorum sayfası açılsın.</span></div>
+            </div>
                     </div>
     </div>
 </section>
@@ -414,11 +464,19 @@ Nakliyat Sigortası</a>
         <div class="cta-sol">
             <p class="ust-baslik ust-baslik-acik" data-belir>Ücretsiz teklif</p>
             <h2 class="buyuk" data-kelime>Siz sorun, biz yanınızda olalım.</h2>
-            <ul class="cta-maddeler" data-belir>
-                <li>Teklif almak ücretsiz, bağlayıcı değil</li>
-                <li>Birden çok şirketten karşılaştırmalı fiyat</li>
-                <li>Çalışma saatlerinde aynı gün dönüş</li>
-            </ul>
+            <div class="cta-kartlar" data-belir>
+                <div class="cta-k"><span><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M8.5 12l2.4 2.4L15.5 10"/></svg>
+</span><div><b>Ücretsiz, bağlayıcı değil</b><small>Teklif almak hiçbir yükümlülük getirmez</small></div></div>
+                <div class="cta-k"><span><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V12l1.6-4.2A2 2 0 0 1 8.5 6.5h7a2 2 0 0 1 1.9 1.3L19 12v4"/><path d="M3.5 12h17v4.5h-17z"/><circle cx="7.5" cy="17" r="1.6"/><circle cx="16.5" cy="17" r="1.6"/></svg>
+</span><div><b>Birden çok şirket</b><small>Fiyat, teminat ve taksit yan yana</small></div></div>
+                <div class="cta-k"><span><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/><path d="M12 10v5M9.5 12.5h5"/></svg>
+</span><div><b>Aynı gün dönüş</b><small>Çalışma saatleri içinde sizi ararız</small></div></div>
+            </div>
+            <div class="cta-hizli" data-belir>
+                <span>Form doldurmak istemiyor musunuz?</span>
+                <a href="tel:4448849" class="dugme dugme-cizgi dugme-kucuk">Ara · 444 88 49</a>
+                <a href="https://wa.me/904448849" target="_blank" rel="noopener" class="dugme dugme-wa dugme-kucuk"><svg class="wa-ikon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+ WhatsApp</a>            </div>
         </div>
         <div class="cta-sag" data-belir>
             <form class="teklif-form" method="POST" action="#" id="teklif" data-teklif-form novalidate>
@@ -495,30 +553,45 @@ Nakliyat Sigortası</a>
         <div>
             <p class="ust-baslik" data-belir>Sık sorulanlar</p>
             <h2 class="buyuk" data-kelime>Aklınıza takılanlar.</h2>
+            <p class="bolum-aciklama" data-belir>Arayın, kategoriye göre süzün. Cevabı bulamazsanız bir mesaj uzağınızdayız.</p>
+            <div class="sss-destek" data-belir>
+                <b>Sorunuz listede yok mu?</b>
+                <div class="giris-dugmeler"><a href="tel:4448849" class="dugme dugme-kucuk">Ara</a><a href="https://wa.me/904448849" target="_blank" rel="noopener" class="dugme dugme-wa dugme-kucuk"><svg class="wa-ikon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+ WhatsApp</a></div>
+            </div>
             <a href="sss.html" class="bag" data-belir>Tüm sorular →</a>
         </div>
-        <div class="sss">
-            <details class="sss-oge" data-belir>
-            <summary><span>Teklif almak için ne gerekiyor?</span><i aria-hidden="true"></i></summary>
-            <div class="sss-cevap"><p>Araç sigortaları için ruhsat seri numarası ve T.C. kimlik (veya vergi) numarası, konut ve DASK için adres bilgisi çoğu zaman yeterli. Ruhsatın ya da eski poliçenin fotoğrafını WhatsApp&#039;tan 444 88 49&#039;a göndermeniz de olur.</p></div>
-        </details>
-            <details class="sss-oge" data-belir>
-            <summary><span>Teklif için ücret ödüyor muyum?</span><i aria-hidden="true"></i></summary>
-            <div class="sss-cevap"><p>Hayır. Teklif almak ve teklifleri karşılaştırmak ücretsiz. Yalnızca poliçeyi yaptırmaya karar verdiğinizde prim ödersiniz.</p></div>
-        </details>
-            <details class="sss-oge" data-belir>
-            <summary><span>Kaç sigorta şirketinden teklif alıyorsunuz?</span><i aria-hidden="true"></i></summary>
-            <div class="sss-cevap"><p>Çalıştığımız şirketlerin her birinden aynı teminatlar için fiyat alır, tek listede yan yana gösteririz. Böylece yalnızca fiyatı değil, teminat farklarını da görerek seçersiniz.</p></div>
-        </details>
-            <details class="sss-oge" data-belir>
-            <summary><span>Primi taksitle ödeyebilir miyim?</span><i aria-hidden="true"></i></summary>
-            <div class="sss-cevap"><p>Çoğu branşta kredi kartına taksit seçeneği vardır. Taksit sayısı sigorta şirketine ve bankaya göre değişir; teklifte her şirketin taksit seçeneklerini ayrıca belirtiriz.</p></div>
-        </details>
-            <details class="sss-oge" data-belir>
-            <summary><span>Kaza yaptım, ilk ne yapmalıyım?</span><i aria-hidden="true"></i></summary>
-            <div class="sss-cevap"><p>Yaralı varsa önce 112&#039;yi arayın. Ardından olay yerinin ve araçların fotoğrafını çekin, karşı tarafla kaza tespit tutanağını doldurun ve bizi arayın. Adım adım rehber için Hasar Destek sayfasına bakın.</p></div>
-        </details>
+        <div class="sss" data-sss>
+    <div class="sss-arac">
+        <label class="sss-ara"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="Sorunuzu yazın…" data-sss-ara aria-label="Sorularda ara"></label>
+        <div class="sss-kat" role="tablist">
+            <button type="button" class="secili" data-sss-kat="">Tümü</button>
+            <button type="button" data-sss-kat="teklif">Teklif</button><button type="button" data-sss-kat="police">Poliçe</button><button type="button" data-sss-kat="hasar">Hasar</button>        </div>
     </div>
+    <div class="sss-liste">
+                    <div class="sss-oge" data-sss-oge data-kat="teklif">
+                <button type="button" class="sss-soru" aria-expanded="false"><span class="sss-no">01</span><span class="sss-metin">Teklif almak için ne gerekiyor?</span><i aria-hidden="true"></i></button>
+                <div class="sss-cevap"><div><p>Araç sigortaları için ruhsat seri numarası ve T.C. kimlik (veya vergi) numarası, konut ve DASK için adres bilgisi çoğu zaman yeterli. Ruhsatın ya da eski poliçenin fotoğrafını WhatsApp&#039;tan 444 88 49&#039;a göndermeniz de olur.</p></div></div>
+            </div>
+                    <div class="sss-oge" data-sss-oge data-kat="teklif">
+                <button type="button" class="sss-soru" aria-expanded="false"><span class="sss-no">02</span><span class="sss-metin">Teklif için ücret ödüyor muyum?</span><i aria-hidden="true"></i></button>
+                <div class="sss-cevap"><div><p>Hayır. Teklif almak ve teklifleri karşılaştırmak ücretsiz. Yalnızca poliçeyi yaptırmaya karar verdiğinizde prim ödersiniz.</p></div></div>
+            </div>
+                    <div class="sss-oge" data-sss-oge data-kat="teklif">
+                <button type="button" class="sss-soru" aria-expanded="false"><span class="sss-no">03</span><span class="sss-metin">Kaç sigorta şirketinden teklif alıyorsunuz?</span><i aria-hidden="true"></i></button>
+                <div class="sss-cevap"><div><p>Çalıştığımız şirketlerin her birinden aynı teminatlar için fiyat alır, tek listede yan yana gösteririz. Böylece yalnızca fiyatı değil, teminat farklarını da görerek seçersiniz.</p></div></div>
+            </div>
+                    <div class="sss-oge" data-sss-oge data-kat="police">
+                <button type="button" class="sss-soru" aria-expanded="false"><span class="sss-no">04</span><span class="sss-metin">Primi taksitle ödeyebilir miyim?</span><i aria-hidden="true"></i></button>
+                <div class="sss-cevap"><div><p>Çoğu branşta kredi kartına taksit seçeneği vardır. Taksit sayısı sigorta şirketine ve bankaya göre değişir; teklifte her şirketin taksit seçeneklerini ayrıca belirtiriz.</p></div></div>
+            </div>
+                    <div class="sss-oge" data-sss-oge data-kat="hasar">
+                <button type="button" class="sss-soru" aria-expanded="false"><span class="sss-no">05</span><span class="sss-metin">Kaza yaptım, ilk ne yapmalıyım?</span><i aria-hidden="true"></i></button>
+                <div class="sss-cevap"><div><p>Yaralı varsa önce 112&#039;yi arayın. Ardından olay yerinin ve araçların fotoğrafını çekin, karşı tarafla kaza tespit tutanağını doldurun ve bizi arayın. Adım adım rehber için Hasar Destek sayfasına bakın.</p></div></div>
+            </div>
+                <p class="sss-yok" data-sss-yok hidden>Bu aramaya uygun soru bulamadık. <a href="tel:4448849">444 88 49</a>'u arayın, hemen cevaplayalım.</p>
+    </div>
+</div>
     </div>
 </section>
 
@@ -528,18 +601,65 @@ Nakliyat Sigortası</a>
         <div>
             <p class="ust-baslik" data-belir>Hasar destek</p>
             <h2 class="buyuk" data-kelime>Hasar anında ne yapmalıyım?</h2>
-            <p class="bolum-aciklama" data-belir>Panik yapmayın, bizi arayın. Dosyayı birlikte açar, eksper ve servis sürecini sizin yerinize takip ederiz.</p>
+            <p class="bolum-aciklama" data-belir>Sakin olun ve bizi arayın. Dosyayı birlikte açar, eksper ve servis sürecini sizin yerinize takip ederiz.</p>
+            <ol class="hasar-mini" data-belir>
+                <li><b>1</b>Güvenliği sağlayın, gerekirse 112</li>
+                <li><b>2</b>Fotoğraf çekin, tutanak tutun</li>
+                <li><b>3</b>444 88 49'u arayın</li>
+            </ol>
             <div class="giris-dugmeler" data-belir>
                 <a href="tel:4448849" class="dugme">Hasar hattı · 444 88 49</a>
                 <a href="hasar-destek.html" class="dugme dugme-acik">Adım adım rehber <span class="ok">→</span></a>
             </div>
         </div>
-        <ol class="hasar-adim">
-            <li data-belir><b>1</b><div><h3>Güvenliği sağlayın</h3><p>Yaralı varsa 112'yi arayın, aracı güvenli yere çekip dörtlüleri yakın.</p></div></li>
-            <li data-belir><b>2</b><div><h3>Fotoğraf çekin</h3><p>Olay yerini, hasarı ve plakaları her açıdan çekin.</p></div></li>
-            <li data-belir><b>3</b><div><h3>Tutanak tutun</h3><p>Karşı tarafla kaza tespit tutanağını doldurup imzalayın.</p></div></li>
-            <li data-belir><b>4</b><div><h3>Bizi arayın</h3><p>Hasar ihbarını birlikte yapalım, gerisini biz takip edelim.</p></div></li>
-        </ol>
+        <div class="hasar-sahne" data-belir><div class="kaza" aria-hidden="true">
+    <svg viewBox="0 0 640 320" class="kaza-svg">
+        <defs>
+            <linearGradient id="kzYol" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2b3345"/><stop offset="1" stop-color="#1c2232"/></linearGradient>
+            <radialGradient id="kzPatla"><stop offset="0" stop-color="#fff6c8"/><stop offset=".5" stop-color="#ffb347"/><stop offset="1" stop-color="#ff6a3d" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect x="0" y="196" width="640" height="96" rx="14" fill="url(#kzYol)"/>
+        <g class="kz-serit"><rect x="0" y="241" width="40" height="5" rx="2" fill="#f3dca8"/><rect x="80" y="241" width="40" height="5" rx="2" fill="#f3dca8"/><rect x="160" y="241" width="40" height="5" rx="2" fill="#f3dca8"/><rect x="240" y="241" width="40" height="5" rx="2" fill="#f3dca8"/><rect x="320" y="241" width="40" height="5" rx="2" fill="#f3dca8"/><rect x="400" y="241" width="40" height="5" rx="2" fill="#f3dca8"/><rect x="480" y="241" width="40" height="5" rx="2" fill="#f3dca8"/><rect x="560" y="241" width="40" height="5" rx="2" fill="#f3dca8"/><rect x="640" y="241" width="40" height="5" rx="2" fill="#f3dca8"/></g>
+        
+        <g class="kz-arac kz-a">
+            <path d="M10 214c0-12 8-18 20-20l26-4 20-22c4-4 9-6 15-6h52c7 0 12 3 16 8l18 22 22 4c10 2 16 8 16 18v14H10z" fill="#e3b65e"/>
+            <path d="M82 190l15-18c2-2 4-3 7-3h22v21zM134 169h18c3 0 5 1 7 3l13 18h-38z" fill="#20304f"/>
+            <rect x="196" y="206" width="12" height="7" rx="2" fill="#fff4c2"/>
+            <g class="kz-dortlu"><rect x="10" y="206" width="9" height="7" rx="2" fill="#ff8a1f"/><rect x="196" y="214" width="10" height="5" rx="2" fill="#ff8a1f"/></g>
+            <g class="kz-teker"><circle cx="58" cy="228" r="16" fill="#151a26"/><circle cx="58" cy="228" r="6" fill="#9aa3b5"/><rect x="56" y="214" width="4" height="28" fill="#2b3345"/></g>
+            <g class="kz-teker kz-t2"><circle cx="164" cy="228" r="16" fill="#151a26"/><circle cx="164" cy="228" r="6" fill="#9aa3b5"/><rect x="162" y="214" width="4" height="28" fill="#2b3345"/></g>
+        </g>
+        
+        <g class="kz-arac kz-b">
+            <path d="M630 214c0-12-8-18-20-20l-26-4-20-22c-4-4-9-6-15-6h-52c-7 0-12 3-16 8l-18 22-22 4c-10 2-16 8-16 18v14h205z" fill="#d24b4b"/>
+            <path d="M558 190l-15-18c-2-2-4-3-7-3h-22v21zM506 169h-18c-3 0-5 1-7 3l-13 18h38z" fill="#20304f"/>
+            <rect x="432" y="206" width="12" height="7" rx="2" fill="#fff4c2"/>
+            <g class="kz-dortlu"><rect x="621" y="206" width="9" height="7" rx="2" fill="#ff8a1f"/><rect x="434" y="214" width="10" height="5" rx="2" fill="#ff8a1f"/></g>
+            <g class="kz-teker"><circle cx="582" cy="228" r="16" fill="#151a26"/><circle cx="582" cy="228" r="6" fill="#9aa3b5"/><rect x="580" y="214" width="4" height="28" fill="#2b3345"/></g>
+            <g class="kz-teker"><circle cx="476" cy="228" r="16" fill="#151a26"/><circle cx="476" cy="228" r="6" fill="#9aa3b5"/><rect x="474" y="214" width="4" height="28" fill="#2b3345"/></g>
+        </g>
+        
+        <g class="kz-patlama"><circle cx="320" cy="196" r="54" fill="url(#kzPatla)"/><path d="M320 150l9 30 30-14-18 27 32 8-32 9 18 26-30-14-9 30-9-30-30 14 18-26-32-9 32-8-18-27 30 14z" fill="#fff1b8"/></g>
+        <g class="kz-cizgi"><path d="M300 150l-12-22M340 150l12-22M320 140v-26" stroke="#fff1b8" stroke-width="4" stroke-linecap="round"/></g>
+        
+        <g class="kz-telefon">
+            <rect x="214" y="22" width="212" height="58" rx="29" fill="#fff"/>
+            <circle cx="244" cy="51" r="18" fill="#0b2a6b"/>
+            <path d="M237 44h4l2 5-2 1a8 8 0 0 0 4 4l1-2 5 2v4a2 2 0 0 1-2 2 12 12 0 0 1-12-12 2 2 0 0 1 2-2" fill="none" stroke="#e3b65e" stroke-width="2"/>
+            <text x="272" y="47" font-size="13" font-weight="600" fill="#0a1430" font-family="Geist,sans-serif">444 88 49</text>
+            <text x="272" y="65" font-size="11" fill="#5b6787" font-family="Geist,sans-serif">aranıyor…</text>
+        </g>
+        
+        <g class="kz-kalkan">
+            <rect x="184" y="16" width="272" height="70" rx="35" fill="#0b2a6b"/>
+            <path d="M226 32l18 6v12c0 11-8 19-18 23-10-4-18-12-18-23V38z" fill="#e3b65e"/>
+            <path d="M219 51l5 5 10-10" fill="none" stroke="#0b2a6b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="258" y="47" font-size="14" font-weight="600" fill="#fff" font-family="Geist,sans-serif">Değişim Sigorta</text>
+            <text x="258" y="66" font-size="12" fill="#f3dca8" font-family="Geist,sans-serif">yanınızda, dosyayı açtık</text>
+        </g>
+    </svg>
+</div>
+</div>
     </div>
 </section>
 
@@ -572,20 +692,29 @@ Nakliyat Sigortası</a>
 </section>
 
 
-<section class="bolum">
-    <div class="kap konum">
-        <div class="konum-metin">
-            <p class="ust-baslik" data-belir>Ofisimiz</p>
-            <h2 class="buyuk" data-kelime>Kirişçi, Karaman.</h2>
-            <ul class="cta-bilgi cta-bilgi-acik" data-belir>
-                <li><small>Adres</small><span>Kirişçi Mah., Mezbaha Cd. No: 27/A</span></li>
-                <li><small>Telefon · WhatsApp</small><a href="tel:4448849">444 88 49</a></li>
-                                    <li><small>Pazartesi – Cuma</small><span>08:30 – 18:00</span></li>
-                                    <li><small>Cumartesi</small><span>09:00 – 13:00</span></li>
-                                    <li><small>Pazar</small><span>Kapalı</span></li>
-                            </ul>
+<section class="ofis">
+    <div class="kap ofis-ic">
+        <div class="ofis-kart" data-belir>
+            <p class="ust-baslik ust-baslik-acik">Ofisimiz</p>
+            <h2 class="buyuk">Çayımız hazır, bekleriz.</h2>
+            <span class="acik-rozet" data-acik-durum data-saatler='{"1":["08:30","18:00"],"2":["08:30","18:00"],"3":["08:30","18:00"],"4":["08:30","18:00"],"5":["08:30","18:00"],"6":["09:00","13:00"]}'><i></i><b>—</b></span>
+            <ul class="ofis-bilgi">
+                <li><span><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg>
+</span><div><small>Adres</small><b>Kirişçi Mah., Mezbaha Cd. No: 27/A</b><em>70100 Karaman Merkez / Karaman</em></div></li>
+                <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><small>Çalışma saatleri</small>
+                    <p class="saat" data-gun-satir="0"><span>Pazartesi – Cuma</span><span>08:30 – 18:00</span></p><p class="saat" data-gun-satir="1"><span>Cumartesi</span><span>09:00 – 13:00</span></p><p class="saat" data-gun-satir="2"><span>Pazar</span><span>Kapalı</span></p>                </div></li>
+            </ul>
+            <div class="ofis-dugmeler">
+                <a href="https://www.google.com/maps/dir/?api=1&destination=37.184151,33.222481" target="_blank" rel="noopener" class="dugme dugme-altin">Yol tarifi al <span class="ok">→</span></a>
+                <a href="tel:4448849" class="dugme dugme-cizgi">444 88 49</a>
+            </div>
         </div>
-        <div data-belir><div class="harita" data-harita data-lat="37.184151" data-lng="33.222481">
+        <div class="ofis-harita" data-belir><div class="harita" data-harita data-lat="37.184151" data-lng="33.222481" data-yorunge="1" data-balon="Buradayız!">
+    <template data-ikon-sablon="car"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V12l1.6-4.2A2 2 0 0 1 8.5 6.5h7a2 2 0 0 1 1.9 1.3L19 12v4"/><path d="M3.5 12h17v4.5h-17z"/><circle cx="7.5" cy="17" r="1.6"/><circle cx="16.5" cy="17" r="1.6"/></svg>
+</template><template data-ikon-sablon="house"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg>
+</template><template data-ikon-sablon="heart"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/><path d="M12 10v5M9.5 12.5h5"/></svg>
+</template><template data-ikon-sablon="shop"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5V20h16V9.5"/><path d="M3 9.5L5 4h14l2 5.5a2.6 2.6 0 0 1-4.5 1.6 2.6 2.6 0 0 1-4.5 0 2.6 2.6 0 0 1-4.5 0A2.6 2.6 0 0 1 3 9.5z"/><path d="M9.5 20v-5h5v5"/></svg>
+</template>
     <div class="harita-alan" id="harita"></div>
     <div class="harita-kart">
         <svg class="isaret" viewBox="0 0 48 48" aria-hidden="true"><path d="M33.5 6.6A19 19 0 1 0 42.6 28c-2.6 6.6-9.6 10.7-16.8 9.4A13.4 13.4 0 0 1 15 21.6c1.5-6.6 8.2-10.9 14.9-9.6 3.2.6 5.9 2.4 7.6 5A17 17 0 0 0 33.5 6.6Z" fill="currentColor"/><path d="M26.6 18.4a6.6 6.6 0 1 0 6.9 8.3 9.6 9.6 0 0 1-8.7 1.9 5.2 5.2 0 0 1 1.8-10.2Z" fill="currentColor" opacity=".55"/></svg>
@@ -607,79 +736,93 @@ Nakliyat Sigortası</a>
     </main>
 
     <footer class="alt">
-    <svg class="ipek ipek-alt" data-ipek viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true"></svg>
     <div class="kap">
-        <div class="alt-ust">
+        <div class="alt-cta">
             <div>
+                <b>Teklifiniz 2 dakika uzağınızda.</b>
+                <span>Acente değil, yol arkadaşı.</span>
+            </div>
+            <div class="alt-cta-d">
+                <a href="iletisim.html#teklif" class="dugme dugme-altin dugme-kucuk">Teklif al</a>
+                <a href="https://wa.me/904448849" target="_blank" rel="noopener" class="dugme dugme-wa dugme-kucuk"><svg class="wa-ikon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+ WhatsApp</a>                <a href="tel:4448849" class="dugme dugme-cizgi dugme-kucuk">444 88 49</a>
+            </div>
+        </div>
+
+        <div class="alt-izgara">
+            <div class="alt-marka">
                 <a href="index.html" class="logo" aria-label="Değişim Sigorta ana sayfa">
     <svg class="isaret" viewBox="0 0 48 48" aria-hidden="true"><path d="M33.5 6.6A19 19 0 1 0 42.6 28c-2.6 6.6-9.6 10.7-16.8 9.4A13.4 13.4 0 0 1 15 21.6c1.5-6.6 8.2-10.9 14.9-9.6 3.2.6 5.9 2.4 7.6 5A17 17 0 0 0 33.5 6.6Z" fill="currentColor"/><path d="M26.6 18.4a6.6 6.6 0 1 0 6.9 8.3 9.6 9.6 0 0 1-8.7 1.9 5.2 5.2 0 0 1 1.8-10.2Z" fill="currentColor" opacity=".55"/></svg>
     <span class="logo-yazi"><b>DEĞİŞİM</b><i>SİGORTA</i></span>
 </a>
-                <p class="alt-soz">Acente değil, yol arkadaşı.</p>
-                <p class="alt-not">Karaman Değişim Sigorta ve Aracılık Hizmetleri. Karaman'da bireysel ve kurumsal sigorta işlemleriniz için tek adres.</p>
+                <p>Karaman Değişim Sigorta ve Aracılık Hizmetleri. Karaman'da bireysel ve kurumsal sigorta.</p>
+                <div class="alt-sosyal">
+                    <a href="https://www.instagram.com/degisimsigortaa/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+                    <a href="https://wa.me/904448849" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="wa-ikon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+</a>                    <a href="tel:4448849" aria-label="Ara"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+                </div>
             </div>
-            <a class="alt-tel" href="tel:4448849">
-                <small>Bize ulaşın</small>
-                <span data-rulo="444 88 49">444 88 49</span>
-            </a>
-        </div>
-
-        <div class="alt-sutunlar">
             <div>
                 <h4>Sigortalar</h4>
-                                    <a href="sigorta-trafik.html">Trafik Sigortası</a>
-                                    <a href="sigorta-kasko.html">Kasko</a>
-                                    <a href="sigorta-dask.html">DASK</a>
-                                    <a href="sigorta-konut.html">Konut Sigortası</a>
-                                    <a href="sigorta-saglik.html">Sağlık Sigortası</a>
-                                    <a href="sigorta-hayat.html">Hayat ve Ferdi Kaza</a>
-                                    <a href="sigorta-isyeri.html">İşyeri Sigortası</a>
-                                    <a href="sigorta-insaat.html">İnşaat Sigortası</a>
-                                    <a href="sigorta-nakliyat.html">Nakliyat Sigortası</a>
-                            </div>
+                <div class="alt-iki">
+                    <a href="sigorta-trafik.html">Trafik Sigortası</a><a href="sigorta-kasko.html">Kasko</a><a href="sigorta-dask.html">DASK</a><a href="sigorta-konut.html">Konut Sigortası</a><a href="sigorta-saglik.html">Sağlık Sigortası</a><a href="sigorta-hayat.html">Hayat ve Ferdi Kaza</a><a href="sigorta-isyeri.html">İşyeri Sigortası</a><a href="sigorta-insaat.html">İnşaat Sigortası</a><a href="sigorta-nakliyat.html">Nakliyat Sigortası</a>                </div>
+            </div>
             <div>
                 <h4>Kurumsal</h4>
                 <a href="hasar-destek.html">Hasar destek</a>
                 <a href="sss.html">Sık sorulan sorular</a>
-                <a href="kampanya.html">Kampanya · Oyna, indirimi kap</a>
+                <a href="kampanya.html">Kampanya</a>
                 <a href="hakkimizda.html">Hakkımızda</a>
                 <a href="iletisim.html">İletişim</a>
-                <a href="kvkk.html">KVKK aydınlatma metni</a>
             </div>
             <div>
-                <h4>Adres</h4>
+                <h4>İletişim</h4>
                 <p>Kirişçi Mah., Mezbaha Cd. No: 27/A<br>70100 Karaman Merkez / Karaman</p>
-                <a href="https://www.google.com/maps/dir/?api=1&destination=37.184151,33.222481" target="_blank" rel="noopener">Yol tarifi al →</a>
-            </div>
-            <div>
-                <h4>Çalışma saatleri</h4>
-                                    <p class="saat"><span>Pazartesi – Cuma</span><span>08:30 – 18:00</span></p>
-                                    <p class="saat"><span>Cumartesi</span><span>09:00 – 13:00</span></p>
-                                    <p class="saat"><span>Pazar</span><span>Kapalı</span></p>
-                                <a href="https://www.instagram.com/degisimsigortaa/" target="_blank" rel="noopener">Instagram · @degisimsigortaa</a>
+                <p><a href="tel:4448849" class="alt-tel">444 88 49</a></p>
+                <span class="acik-rozet acik-rozet-kucuk" data-acik-durum data-saatler='{"1":["08:30","18:00"],"2":["08:30","18:00"],"3":["08:30","18:00"],"4":["08:30","18:00"],"5":["08:30","18:00"],"6":["09:00","13:00"]}'><i></i><b>—</b></span>
             </div>
         </div>
 
         <div class="alt-taban">
-            <span>© 2026 Değişim Sigorta. Tüm hakları saklıdır.</span>
-            <a href="https://fulicreative.com/" target="_blank" rel="noopener">Fuli Creative tarafından yapılmıştır</a>
+            <span>© 2026 Değişim Sigorta</span>
+            <a href="kvkk.html">KVKK</a>
+            <span class="dil-sec"><a href="#" class="secili" lang="tr">TR</a><a href="#" lang="en">EN</a></span>
+            <a href="https://fulicreative.com/" target="_blank" rel="noopener" class="imza">Fuli Creative tarafından yapılmıştır</a>
         </div>
     </div>
 </footer>
 
-    <a class="fab-ara" href="tel:4448849" aria-label="Hemen ara">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
-        <span>444 88 49</span>
-    </a>
+    
+    <div class="fab" data-fab>
+        <button type="button" class="fab-yukari" data-yukari aria-label="Yukarı çık"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+        <div class="fab-menu" id="fab-menu">
+                            <a href="https://wa.me/904448849" target="_blank" rel="noopener" class="fab-secenek fab-wa"><span class="fs-ikon"><svg class="wa-ikon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+</span><span><b>WhatsApp'tan yazın</b><small>Ruhsat, poliçe fotoğrafı gönderin</small></span></a>
+                        <a href="tel:4448849" class="fab-secenek fab-tel"><span class="fs-ikon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><b>444 88 49</b><small>Hemen arayın</small></span></a>
+        </div>
+        <button type="button" class="fab-destek" data-destek aria-expanded="false" aria-controls="fab-menu" aria-label="Destek: WhatsApp veya arama">
+            <span class="fd-ac"><svg class="wa-ikon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+</span>
+            <span class="fd-kapa"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+        </button>
+    </div>
+
+    
+    <div class="imlec" aria-hidden="true" data-imlec>
+        <span class="imlec-nokta"></span>
+        <span class="imlec-semsiye"><svg viewBox="0 0 48 48" width="34" height="34"><path d="M24 6C13 6 5 14 4 24c2.2-2.4 4.8-2.4 7 0 2.2-2.4 4.8-2.4 7 0 2-2.4 4-2.6 6-1 2-1.6 4-1.4 6 1 2.2-2.4 4.8-2.4 7 0 2.2-2.4 4.8-2.4 7 0C43 14 35 6 24 6z" fill="currentColor"/><path d="M24 23v14a4 4 0 0 1-8 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M24 6V3" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+    </div>
+    <canvas class="imlec-yagmur" aria-hidden="true" data-yagmur></canvas>
 
     
     <nav class="mobil-cubuk" aria-label="Hızlı iletişim">
         <a href="tel:4448849" class="mc-ara"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Ara</a>
-                    <a href="https://wa.me/904448849" target="_blank" rel="noopener" class="mc-wa"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
+                    <a href="https://wa.me/904448849" target="_blank" rel="noopener" class="mc-wa"><svg class="wa-ikon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+WhatsApp</a>
                 <a href="iletisim.html#teklif" class="mc-teklif">Teklif al</a>
     </nav>
 
-    <script src="js/site.js?v=1.2.2" defer></script>
+    <script src="js/site.js?v=1.3.0" defer></script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
 </body>

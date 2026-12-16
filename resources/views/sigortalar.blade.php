@@ -6,7 +6,7 @@
 @section('icerik')
 {{-- Kaset rafı: hizmetler eğri bir raf üzerinde --}}
 <section class="raf-bolum" data-raf>
-    <div class="raf-arka" aria-hidden="true"><span>SİGORTA</span><span>ÇÖZÜMLERİ</span></div>
+    <div class="raf-arka" aria-hidden="true"><span>TÜM SİGORTA</span><span>ÇÖZÜMLERİ</span></div>
     <div class="kap raf-bas">
         <nav class="iz iz-koyu" aria-label="Sayfa yolu"><a href="{{ route('anasayfa') }}">Ana sayfa</a><span>/</span><b>Sigortalar</b></nav>
         <h1 class="dev dev-orta" data-kelime>Tüm sigorta çözümleri</h1>
@@ -62,20 +62,32 @@
     </div>
 </section>
 
-<section class="bolum bolum-beyaz">
-    <div class="kap tablo-kap">
-        <div>
+<section class="bolum bolum-beyaz rehber" data-rehber>
+    <div class="kap rehber-ic">
+        <div class="rehber-sol">
             <p class="ust-baslik" data-belir>Kısa rehber</p>
-            <h2 class="buyuk" data-kelime>Hangisi zorunlu?</h2>
+            <h2 class="buyuk" data-kelime>Size hangi sigorta lazım?</h2>
+            <p class="bolum-aciklama" data-belir>Durumunuza uyanları seçin; zorunlu olanları ve size önerdiklerimizi işaretleyelim.</p>
+            <div class="rehber-durum" data-belir>
+                @foreach (config('rehber.durumlar') as $k => $dm)
+                    <button type="button" data-rehber-durum="{{ $k }}" data-oner='@json($dm["oner"])' aria-pressed="false">@include('partials.ikon', ['ad' => $dm['ikon']]){{ $dm['ad'] }}</button>
+                @endforeach
+            </div>
+            <div class="rehber-ozet" data-rehber-ozet hidden>
+                <b><span data-rehber-sayi>0</span> sigorta öneriyoruz</b>
+                <a href="{{ route('iletisim') }}#teklif" class="dugme dugme-kucuk" data-rehber-teklif>Seçtiklerim için teklif al <span class="ok">→</span></a>
+            </div>
         </div>
-        <div class="tablo" data-belir>
-            <div class="tablo-satir tablo-bas"><span>Sigorta</span><span>Durum</span><span>Neyi korur</span></div>
-            <div class="tablo-satir"><span>Trafik</span><span><b class="durum">Zorunlu</b></span><span>Karşı tarafa verdiğiniz zararı</span></div>
-            <div class="tablo-satir"><span>DASK</span><span><b class="durum">Zorunlu</b></span><span>Konutun binasını depreme karşı</span></div>
-            <div class="tablo-satir"><span>Kasko</span><span><b class="durum durum-mavi">İsteğe bağlı</b></span><span>Kendi aracınızı</span></div>
-            <div class="tablo-satir"><span>Konut</span><span><b class="durum durum-mavi">İsteğe bağlı</b></span><span>Bina ve eşyayı yangın, su, hırsızlığa karşı</span></div>
-            <div class="tablo-satir"><span>Sağlık</span><span><b class="durum durum-mavi">İsteğe bağlı</b></span><span>Özel hastane tedavi giderlerini</span></div>
-        </div>
+        <ul class="rehber-liste" data-belir>
+            @foreach ($branslar as $s => $x)
+                <li data-rehber-brans="{{ $s }}">
+                    <span class="rl-ikon">@include('partials.ikon', ['ad' => $x['ikon']])</span>
+                    <div class="rl-metin"><b>{{ $x['ad'] }}</b><small>{{ config('rehber.korur.'.$s) }}</small><em data-rehber-neden></em></div>
+                    @if (in_array($s, config('rehber.zorunlu')))<span class="durum durum-zorunlu">Zorunlu</span>@else<span class="durum durum-mavi">İsteğe bağlı</span>@endif
+                    <a href="{{ route('brans', $s) }}" class="rl-ok" aria-label="{{ $x['ad'] }}">→</a>
+                </li>
+            @endforeach
+        </ul>
     </div>
 </section>
 @endsection

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-kok="{{ rtrim(parse_url(url('/'), PHP_URL_PATH) ?? '', '/') }}/">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +8,8 @@
     <link rel="canonical" href="{{ url()->current() }}">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="tr_TR">
+    <link rel="alternate" hreflang="tr" href="{{ url('/') }}">
+    <link rel="alternate" hreflang="en" href="{{ url('/en') }}">
     <meta property="og:site_name" content="{{ config('firma.ad') }}">
     <meta property="og:title" content="@yield('baslik', config('firma.ad'))">
     <meta property="og:image" content="{{ gorsel('yol', 1200) }}">
@@ -17,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/site.css') }}?v=1.2.2">
+    <link rel="stylesheet" href="{{ asset('css/site.css') }}?v=1.3.0">
 
     <script type="application/ld+json">
     {!! json_encode([
@@ -54,21 +56,38 @@
 
     @include('partials.alt')
 
-    <a class="fab-ara" href="tel:{{ config('firma.telefon_link') }}" aria-label="Hemen ara">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
-        <span>{{ config('firma.telefon') }}</span>
-    </a>
+    {{-- Sağ altta: yukarı çık + destek (WhatsApp / Ara) --}}
+    <div class="fab" data-fab>
+        <button type="button" class="fab-yukari" data-yukari aria-label="Yukarı çık"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+        <div class="fab-menu" id="fab-menu">
+            @if (config('firma.whatsapp'))
+                <a href="https://wa.me/{{ config('firma.whatsapp') }}" target="_blank" rel="noopener" class="fab-secenek fab-wa"><span class="fs-ikon">@include('partials.wa-ikon')</span><span><b>WhatsApp'tan yazın</b><small>Ruhsat, poliçe fotoğrafı gönderin</small></span></a>
+            @endif
+            <a href="tel:{{ config('firma.telefon_link') }}" class="fab-secenek fab-tel"><span class="fs-ikon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><b>{{ config('firma.telefon') }}</b><small>Hemen arayın</small></span></a>
+        </div>
+        <button type="button" class="fab-destek" data-destek aria-expanded="false" aria-controls="fab-menu" aria-label="Destek: WhatsApp veya arama">
+            <span class="fd-ac">@include('partials.wa-ikon')</span>
+            <span class="fd-kapa"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+        </button>
+    </div>
+
+    {{-- Fare imleci: şemsiye ve yağmur (yalnızca fareli cihazlarda) --}}
+    <div class="imlec" aria-hidden="true" data-imlec>
+        <span class="imlec-nokta"></span>
+        <span class="imlec-semsiye"><svg viewBox="0 0 48 48" width="34" height="34"><path d="M24 6C13 6 5 14 4 24c2.2-2.4 4.8-2.4 7 0 2.2-2.4 4.8-2.4 7 0 2-2.4 4-2.6 6-1 2-1.6 4-1.4 6 1 2.2-2.4 4.8-2.4 7 0 2.2-2.4 4.8-2.4 7 0C43 14 35 6 24 6z" fill="currentColor"/><path d="M24 23v14a4 4 0 0 1-8 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M24 6V3" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+    </div>
+    <canvas class="imlec-yagmur" aria-hidden="true" data-yagmur></canvas>
 
     {{-- Mobilde sabit Ara / WhatsApp çubuğu --}}
     <nav class="mobil-cubuk" aria-label="Hızlı iletişim">
         <a href="tel:{{ config('firma.telefon_link') }}" class="mc-ara"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Ara</a>
         @if (config('firma.whatsapp'))
-            <a href="https://wa.me/{{ config('firma.whatsapp') }}" target="_blank" rel="noopener" class="mc-wa"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
+            <a href="https://wa.me/{{ config('firma.whatsapp') }}" target="_blank" rel="noopener" class="mc-wa">@include('partials.wa-ikon')WhatsApp</a>
         @endif
         <a href="{{ route('iletisim') }}#teklif" class="mc-teklif">Teklif al</a>
     </nav>
 
-    <script src="{{ asset('js/site.js') }}?v=1.2.2" defer></script>
+    <script src="{{ asset('js/site.js') }}?v=1.3.0" defer></script>
     @stack('scripts')
 </body>
 </html>

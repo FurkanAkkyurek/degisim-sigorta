@@ -3,7 +3,7 @@
 // Kullanım: php onizleme.php <proje> <cikti>
 [$_, $PROJE, $CIKTI] = $argv;
 $CFG = [];
-foreach (['firma', 'branslar', 'gorseller', 'instagram', 'ikonlar', 'slider', 'sss', 'yorumlar', 'sirketler', 'oyun'] as $c) {
+foreach (['firma', 'branslar', 'gorseller', 'instagram', 'ikonlar', 'slider', 'sss', 'yorumlar', 'sirketler', 'oyun', 'rehber'] as $c) {
     $CFG[$c] = (function ($f) { $env = fn ($k, $d = null) => $d; return eval('?>'.str_replace('env(', '$env(', file_get_contents($f))); })("$PROJE/config/$c.php");
 }
 $GLOBALS['CFG'] = $CFG; $GLOBALS['PROJE'] = $PROJE; $GLOBALS['SAYFA'] = '';
@@ -29,19 +29,20 @@ function derle($s) {
     $s = preg_replace('/\{!!\s*(.+?)\s*!!\}/s', '<?php echo $1; ?>', $s);
     $s = preg_replace('/\{\{\s*(.+?)\s*\}\}/s', '<?php echo e($1); ?>', $s);
     $par = '(\((?:[^()]|(?2))*\))';
-    $s = preg_replace_callback("/@(extends|section|yield|include|foreach|for|if|elseif|isset|checked|selected|error|push|stack)\s*$par/", function ($m) {
+    $s = preg_replace_callback("/@(extends|section|yield|include|foreach|for|if|elseif|isset|checked|selected|json|error|push|stack)\s*$par/", function ($m) {
         [$_, $d, $a] = $m; $i = substr($a, 1, -1);
         switch ($d) {
             case 'extends': return "<?php [\$__ext] = [$i]; ?>";
             case 'section': return str_contains($i, ',') ? "<?php \$GLOBALS['BOL'][".strtok($i, ',')."] = e(".substr($i, strpos($i, ',') + 1)."); ?>" : "<?php \$__bol[] = $i; ob_start(); ?>";
             case 'yield': return "<?php echo \$GLOBALS['BOL'][".strtok($i, ',')."] ?? ".(str_contains($i, ',') ? 'e('.substr($i, strpos($i, ',') + 1).')' : "''")."; ?>";
             case 'include': return str_contains($i, ',') ? "<?php echo goster(".strtok($i, ',').", ".substr($i, strpos($i, ',') + 1)." + get_defined_vars()); ?>" : "<?php echo goster($i, get_defined_vars()); ?>";
-            case 'foreach': return "<?php \$__ls[] = \$loop ?? null; \$__n = 0; foreach $a: \$loop = (object)['iteration' => ++\$__n, 'index' => \$__n - 1, 'first' => \$__n === 1]; ?>";
+            case 'foreach': return "<?php \$__ls[] = \$loop ?? null; \$__ns[] = \$__n ?? 0; \$__n = 0; foreach $a: \$loop = (object)['iteration' => ++\$__n, 'index' => \$__n - 1, 'first' => \$__n === 1]; ?>";
             case 'for': return "<?php for $a: ?>";
             case 'if': return "<?php if $a: ?>";
             case 'elseif': return "<?php elseif $a: ?>";
             case 'isset': return "<?php if (isset($i)): ?>";
             case 'checked': return "<?php if ($i) echo 'checked'; ?>";
+            case 'json': return "<?php echo json_encode($i, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE); ?>";
             case 'selected': return "<?php if ($i) echo 'selected'; ?>";
             case 'error': return '<?php if (false): $message = ""; ?>';
             case 'push': return "<?php \$__bol[] = 'yigin_'.$i; ob_start(); ?>";
@@ -49,7 +50,7 @@ function derle($s) {
         }
     }, $s);
     $s = str_replace(['@endsection', '@endpush'], "<?php \$GLOBALS['BOL'][array_pop(\$__bol)] = ob_get_clean(); ?>", $s);
-    $s = str_replace('@endforeach', '<?php endforeach; $loop = array_pop($__ls); ?>', $s);
+    $s = str_replace('@endforeach', '<?php endforeach; $loop = array_pop($__ls); $__n = array_pop($__ns); ?>', $s);
     $s = str_replace(['@endfor', '@endif', '@endisset', '@enderror', '@else', '@csrf'], ['<?php endfor; ?>', '<?php endif; ?>', '<?php endif; ?>', '<?php endif; ?>', '<?php else: ?>', ''], $s);
     return $s;
 }

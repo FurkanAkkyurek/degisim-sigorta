@@ -56,7 +56,7 @@
     </div>
 </section>
 
-{{-- 4. SİGORTALAR — 6 kart --}}
+{{-- 4. SİGORTALAR — bento --}}
 <section class="bolum">
     <div class="kap">
         <div class="bolum-bas bolum-bas-yatay">
@@ -64,15 +64,11 @@
                 <p class="ust-baslik" data-belir>Sigortalar</p>
                 <h2 class="buyuk" data-kelime>En çok tercih edilenler.</h2>
             </div>
-            <a href="{{ route('sigortalar') }}" class="dugme dugme-acik" data-belir>Tüm Sigorta Çözümleri <span class="ok">→</span></a>
+            <p class="bolum-aciklama bolum-aciklama-sag" data-belir>Karaman'da en çok yaptırılan altı poliçe. Kartın üzerine gelin, neleri kapsadığını görün.</p>
         </div>
-        <div class="kartlar">
-            @foreach (['trafik', 'kasko', 'dask', 'konut', 'saglik', 'isyeri'] as $s)
-                @include('partials.brans-kart', ['s' => $s, 'x' => $branslar[$s], 'i' => $loop->iteration])
-            @endforeach
-        </div>
+        @include('partials.brans-bento')
         <div class="tum-cozumler" data-belir>
-            <a href="{{ route('sigortalar') }}" class="dugme">Tüm Sigorta Çözümleri <span class="ok">→</span></a>
+            <a href="{{ route('sigortalar') }}" class="dugme" data-miknatis>Tüm Sigorta Çözümleri <span class="ok">→</span></a>
             <span>Hayat, inşaat ve nakliyat dahil 9 branş</span>
         </div>
     </div>
@@ -81,10 +77,7 @@
 {{-- 5. NEDEN DEĞİŞİM — somut faydalar --}}
 <section class="bolum bolum-beyaz">
     <div class="kap biz">
-        <figure class="biz-foto" data-belir data-perde>
-            <img src="{{ gorsel('ekip', 1400) }}" alt="Değişim Sigorta ofisi" loading="lazy" data-paralaks>
-            <figcaption class="biz-rozet"><b>444 88 49</b><span>Telefon ve WhatsApp</span></figcaption>
-        </figure>
+        <div class="biz-anim" data-belir>@include('partials.kiyas')</div>
         <div class="biz-metin">
             <p class="ust-baslik" data-belir>Neden Değişim</p>
             <h2 class="buyuk" data-kelime>Size ne kazandırıyoruz?</h2>
@@ -123,23 +116,7 @@
 @include('partials.sirketler')
 
 {{-- 9. TEKLİF FORMU --}}
-<section class="cta" id="teklif-bolum">
-    <svg class="ipek" data-ipek viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"></svg>
-    <div class="kap cta-ic">
-        <div class="cta-sol">
-            <p class="ust-baslik ust-baslik-acik" data-belir>Ücretsiz teklif</p>
-            <h2 class="buyuk" data-kelime>{{ config('firma.soz2') }}</h2>
-            <ul class="cta-maddeler" data-belir>
-                <li>Teklif almak ücretsiz, bağlayıcı değil</li>
-                <li>Birden çok şirketten karşılaştırmalı fiyat</li>
-                <li>Çalışma saatlerinde aynı gün dönüş</li>
-            </ul>
-        </div>
-        <div class="cta-sag" data-belir>
-            @include('partials.teklif-formu', ['branslar' => $branslar])
-        </div>
-    </div>
-</section>
+@include('partials.teklif-bolum')
 
 {{-- 10. SSS --}}
 <section class="bolum">
@@ -147,6 +124,11 @@
         <div>
             <p class="ust-baslik" data-belir>Sık sorulanlar</p>
             <h2 class="buyuk" data-kelime>Aklınıza takılanlar.</h2>
+            <p class="bolum-aciklama" data-belir>Arayın, kategoriye göre süzün. Cevabı bulamazsanız bir mesaj uzağınızdayız.</p>
+            <div class="sss-destek" data-belir>
+                <b>Sorunuz listede yok mu?</b>
+                <div class="giris-dugmeler"><a href="tel:{{ config('firma.telefon_link') }}" class="dugme dugme-kucuk">Ara</a>@if (config('firma.whatsapp'))<a href="https://wa.me/{{ config('firma.whatsapp') }}" target="_blank" rel="noopener" class="dugme dugme-wa dugme-kucuk">@include('partials.wa-ikon') WhatsApp</a>@endif</div>
+            </div>
             <a href="{{ route('sss') }}" class="bag" data-belir>Tüm sorular →</a>
         </div>
         @include('partials.sss-liste', ['sorular' => array_filter(config('sss'), fn ($q) => $q['ana'] ?? false)])
@@ -178,22 +160,7 @@
 </section>
 
 {{-- 13. OFİS --}}
-<section class="bolum">
-    <div class="kap konum">
-        <div class="konum-metin">
-            <p class="ust-baslik" data-belir>Ofisimiz</p>
-            <h2 class="buyuk" data-kelime>Kirişçi, Karaman.</h2>
-            <ul class="cta-bilgi cta-bilgi-acik" data-belir>
-                <li><small>Adres</small><span>{{ config('firma.adres') }}</span></li>
-                <li><small>Telefon · WhatsApp</small><a href="tel:{{ config('firma.telefon_link') }}">{{ config('firma.telefon') }}</a></li>
-                @foreach (config('firma.saatler') as [$gun, $saat])
-                    <li><small>{{ $gun }}</small><span>{{ $saat }}</span></li>
-                @endforeach
-            </ul>
-        </div>
-        <div data-belir>@include('partials.harita')</div>
-    </div>
-</section>
+@include('partials.ofis')
 @endsection
 
 @push('scripts')
