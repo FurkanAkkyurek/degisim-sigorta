@@ -1,0 +1,32 @@
+name: Görselleri indir
+on:
+  workflow_run:
+    workflows: ['Paketi aç']
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  indir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Eksik görselleri indir
+        run: |
+          [ -f araclar/gorseller.txt ] || exit 0
+          grep -v '^#' araclar/gorseller.txt | while read -r yol adres; do
+            [ -z "$yol" ] && continue
+            mkdir -p "$(dirname "$yol")"
+            [ -s "$yol" ] || curl -fsSL "$adres" -o "$yol" || echo "indirilemedi: $yol"
+          done
+          mkdir -p docs/img && cp -r public/img/. docs/img/
+      - name: Kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m "Görseller indirildi"
+          git push
