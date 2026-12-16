@@ -1327,3 +1327,7 @@ html.menu-acik .sayfa-acik .ust .logo{color:#fff}
 .durum-mavi{background:var(--m100);color:var(--m600)}
 .durum-zorunlu{border-radius:99px}
 @media (max-width:620px){ .bento{grid-auto-rows:auto} .bento-kart{min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;padding:86px 22px 22px} .bento-alt{position:relative;left:auto;right:auto;bottom:auto} .bento-kart:not(.bento-buyuk) .bento-kapsam{display:none} }
+.bento-kart:last-child{grid-column:span 3}
+.bento-kart:last-child p{max-width:560px}
+@media (max-width:1080px){ .bento-kart:last-child{grid-column:span 2} }
+@media (max-width:620px){ .bento-kart:last-child{grid-column:auto} }
