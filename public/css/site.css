@@ -527,3 +527,5 @@ a.i-kart:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(11,4
 .biz-foto,.hak-foto{background:var(--marka)}
 .ust:not(.kaydi) .dugme-kucuk{background:var(--vurgu);color:var(--l900)}
 .ust:not(.kaydi) .dugme-kucuk::before{background:#fff}
+.bolum-lacivert .ipek{z-index:0}.bolum-lacivert .kap{z-index:1}
+.slider .ipek{opacity:.3}

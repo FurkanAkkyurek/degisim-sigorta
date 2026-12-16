@@ -206,7 +206,7 @@
         const py = v.y * (H - v.u.__h) + Math.cos(s * v.hz * .8 + v.ph) * 12 * sal - fareH.y * 40 * v.zs;
         const rot = Math.sin(s * v.hz * .6 + v.ph) * 3 * sal;
         v.u.style.transform = `translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0) rotate(${rot.toFixed(2)}deg) scale(${v.zs.toFixed(3)})`;
-        v.u.style.setProperty('--op', Math.min(1, .45 + (v.zs - .7) * 1.4).toFixed(2));
+        v.u.style.setProperty('--op', Math.min(1, .62 + (v.zs - .7) * 1.1).toFixed(2));
         v.u.style.zIndex = Math.round(v.zs * 100);
       });
     } });
