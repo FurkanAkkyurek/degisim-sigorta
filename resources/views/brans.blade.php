@@ -10,7 +10,7 @@
         <div class="brans-metin">
             <figure class="brans-foto" data-belir>
                 <img src="{{ gorsel($b['gorsel'], 1600) }}" alt="{{ $b['ad'] }}" data-paralaks>
-                <canvas class="noktalar noktalar-foto" data-noktalar="{{ $b['ikon'] }}" aria-hidden="true"></canvas>
+                <figcaption class="brans-ikon">@include('partials.ikon', ['ad' => $b['ikon']])</figcaption>
             </figure>
 
             <div class="yazi" data-belir>

@@ -12,12 +12,19 @@ return [
     'ad'        => 'Değişim Sigorta',
     'unvan'     => 'Karaman Değişim Sigorta ve Aracılık Hizmetleri',
     'slogan'    => "Karaman'da trafik, kasko, DASK, konut ve sağlık sigortası",
+    'soz'       => 'Acente değil, yol arkadaşı.',
+    'soz2'      => 'Siz sorun, biz yanınızda olalım.',
+    'web'       => 'degisimsigorta.com',
+
+    // Instagram paylaşımlarındaki değerler
+    'degerler'  => ['Ulaşılabilir', 'Bilgili', 'Sorumluluk sahibi', 'Operasyonel gücü yüksek', 'Temsil gücü yüksek', 'Dünyanın en büyük şirketlerinin temsilcisi'],
 
     'telefon'       => '444 88 49',
     'telefon_link'  => '4448849',
 
     // Ör. '905xxxxxxxxx' — boşsa WhatsApp düğmeleri gizlenir.
-    'whatsapp'  => env('FIRMA_WHATSAPP', ''),
+    // Instagram duyurusu: WhatsApp hattı da 444 88 49.
+    'whatsapp'  => env('FIRMA_WHATSAPP', '904448849'),
     'eposta'    => env('FIRMA_EPOSTA', ''),
     'instagram' => 'degisimsigortaa',
 

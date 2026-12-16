@@ -4,6 +4,7 @@
         <div class="alt-ust">
             <div>
                 @include('partials.logo')
+                <p class="alt-soz">{{ config('firma.soz') }}</p>
                 <p class="alt-not">{{ config('firma.unvan') }}. Karaman'da bireysel ve kurumsal sigorta işlemleriniz için tek adres.</p>
             </div>
             <a class="alt-tel" href="tel:{{ config('firma.telefon_link') }}">

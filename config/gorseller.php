@@ -22,4 +22,7 @@ return [
     'nakliyat' => 'photo-1601584115197-04ecc0da31d7',
     'ofis'     => 'photo-1549923746-c502d488b3ea',
     'yol'      => 'photo-1605602560252-2d23ec73d48a',
+    'danisman' => 'photo-1714974528703-e5ad41abc259',
+    'aile-araba' => 'photo-1761047321481-abbdcfb7ff00',
+    'aile-ev'  => 'photo-1770871821382-60ea99b0a941',
 ];

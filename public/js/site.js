@@ -12,7 +12,7 @@
   const $$ = (s, k = d) => [...k.querySelectorAll(s)];
 
   /* ---------- 1. Kelimeleri böl ---------- */
-  $$('[data-kelime]').forEach(el => {
+  $$('[data-kelime], .slayt-baslik').forEach(el => {
     let i = 0;
     const bol = node => {
       [...node.childNodes].forEach(n => {
@@ -53,12 +53,6 @@
   });
   const ruloCevir = el => $$('.rulo-h>span', el).forEach(s => { s.style.transform = `translateY(-${s.dataset.adim * 1.05}em)`; });
 
-  /* ---------- 3. Sayaç ---------- */
-  const say = el => {
-    const hedef = +el.dataset.sayac, t0 = performance.now(), sure = 1800;
-    const adim = t => { const p = Math.min((t - t0) / sure, 1); el.textContent = Math.round(hedef * (1 - Math.pow(1 - p, 4))); if (p < 1) requestAnimationFrame(adim); };
-    requestAnimationFrame(adim);
-  };
 
   /* ---------- 4. Kaydırınca belirme ---------- */
   $$('.mini-takvim i').forEach((x, n) => x.style.setProperty('--i', n));
@@ -75,9 +69,7 @@
     b.classList.add('hazir');
     $$('.giris-metin [data-kelime], .sayfa-bas-ic [data-kelime]').forEach(el => setTimeout(() => el.classList.add('gorundu'), 250));
     $$('.sayfa-bas-ic [data-rulo]').forEach(el => setTimeout(() => ruloCevir(el), 300));
-    $$('[data-sayac]').forEach(el => setTimeout(() => say(el), 1300));
-    const panel = d.querySelector('[data-panel]');
-    if (panel) setTimeout(() => panel.classList.add('oturdu'), 1900);
+    window.__sliderBasla && window.__sliderBasla();
     izle();
   };
   let ilk = true;
@@ -106,22 +98,6 @@
     const acik = html.classList.toggle('menu-acik');
     ac.setAttribute('aria-expanded', acik); b.style.overflow = acik ? 'hidden' : '';
   });
-
-  /* ---------- 7. Eğilen panel: fareyle hafif 3B ---------- */
-  const sahne = d.querySelector('[data-panel-sahne]');
-  if (sahne && !dokunmatik && !azHareket) {
-    const p = sahne.querySelector('[data-panel]');
-    sahne.addEventListener('mousemove', e => {
-      if (!p.classList.contains('oturdu')) return;
-      const r = sahne.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      p.style.setProperty('--ry', ((x - .5) * 7).toFixed(2) + 'deg');
-      p.style.setProperty('--rx', ((.5 - y) * 6).toFixed(2) + 'deg');
-      p.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); p.style.setProperty('--my', (y * 100).toFixed(1) + '%');
-    });
-    sahne.addEventListener('mouseleave', () => { p.style.setProperty('--rx', '0deg'); p.style.setProperty('--ry', '0deg'); });
-  }
-  const yol = d.querySelector('.grafik-yol');
-  if (yol) yol.style.setProperty('--uz', Math.ceil(yol.getTotalLength()));
 
   /* ---------- 8. Görünür olanı canlandır (ortak döngü) ---------- */
   const canlilar = new Set();
@@ -166,82 +142,78 @@
     if (!azHareket) kaydet(svg, { ciz: s => yollar.forEach(o => o.p.setAttribute('d', egri(o, s))) });
   });
 
-  /* ---------- 10. Nabız atan noktalar (halftone) ---------- */
-  const IKON = {
-    car:    c => { c.beginPath(); c.roundRect(12, 46, 76, 22, 9); c.fill(); c.beginPath(); c.moveTo(26, 47); c.lineTo(36, 30); c.lineTo(64, 30); c.lineTo(76, 47); c.closePath(); c.fill(); c.globalCompositeOperation = 'destination-out'; c.beginPath(); c.arc(30, 68, 10, 0, 7); c.arc(70, 68, 10, 0, 7); c.fill(); c.globalCompositeOperation = 'source-over'; c.beginPath(); c.arc(30, 68, 7, 0, 7); c.fill(); c.beginPath(); c.arc(70, 68, 7, 0, 7); c.fill(); },
-    shield: c => { c.beginPath(); c.moveTo(50, 12); c.lineTo(80, 22); c.bezierCurveTo(80, 52, 70, 74, 50, 88); c.bezierCurveTo(30, 74, 20, 52, 20, 22); c.closePath(); c.fill(); c.globalCompositeOperation = 'destination-out'; c.lineWidth = 8; c.lineCap = 'round'; c.beginPath(); c.moveTo(36, 50); c.lineTo(46, 60); c.lineTo(65, 39); c.stroke(); c.globalCompositeOperation = 'source-over'; },
-    house:  c => { c.beginPath(); c.moveTo(50, 14); c.lineTo(88, 46); c.lineTo(80, 46); c.lineTo(80, 84); c.lineTo(20, 84); c.lineTo(20, 46); c.lineTo(12, 46); c.closePath(); c.fill(); c.globalCompositeOperation = 'destination-out'; c.beginPath(); c.roundRect(42, 58, 16, 26, 3); c.fill(); c.globalCompositeOperation = 'source-over'; },
-    quake:  c => { IKON.house(c); c.globalCompositeOperation = 'destination-out'; c.lineWidth = 5; c.beginPath(); c.moveTo(52, 16); c.lineTo(44, 34); c.lineTo(56, 44); c.lineTo(46, 58); c.stroke(); c.globalCompositeOperation = 'source-over'; c.lineWidth = 4; c.lineJoin = 'round'; c.beginPath(); c.moveTo(4, 94); c.lineTo(22, 94); c.lineTo(30, 86); c.lineTo(40, 99); c.lineTo(50, 84); c.lineTo(60, 99); c.lineTo(70, 88); c.lineTo(78, 94); c.lineTo(96, 94); c.stroke(); },
-    heart:  c => { c.beginPath(); c.moveTo(50, 86); c.bezierCurveTo(10, 60, 10, 24, 32, 20); c.bezierCurveTo(42, 18, 48, 24, 50, 30); c.bezierCurveTo(52, 24, 58, 18, 68, 20); c.bezierCurveTo(90, 24, 90, 60, 50, 86); c.fill(); c.globalCompositeOperation = 'destination-out'; c.fillRect(46, 34, 8, 28); c.fillRect(36, 44, 28, 8); c.globalCompositeOperation = 'source-over'; },
-    family: c => { [[28, 26, 10, 14, 40, 28, 48], [72, 26, 10, 58, 40, 28, 48], [50, 54, 7, 42, 64, 16, 24]].forEach(([x, y, r, bx, by, bw, bh]) => { c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.beginPath(); c.roundRect(bx, by, bw, bh, [12, 12, 3, 3]); c.fill(); }); },
-    shop:   c => { c.fillRect(18, 44, 64, 42); c.beginPath(); c.moveTo(12, 30); c.lineTo(22, 14); c.lineTo(78, 14); c.lineTo(88, 30); c.lineTo(88, 40); c.lineTo(12, 40); c.closePath(); c.fill(); c.globalCompositeOperation = 'destination-out'; for (let x = 24; x < 88; x += 19) c.fillRect(x, 14, 4, 26); c.fillRect(28, 54, 20, 32); c.fillRect(56, 54, 18, 16); c.globalCompositeOperation = 'source-over'; },
-    crane:  c => { c.fillRect(30, 10, 8, 80); c.fillRect(10, 18, 80, 7); c.fillRect(16, 84, 36, 8); c.lineWidth = 2.5; c.beginPath(); c.moveTo(34, 8); c.lineTo(12, 22); c.moveTo(34, 8); c.lineTo(86, 20); c.moveTo(78, 25); c.lineTo(78, 52); c.stroke(); c.fillRect(70, 52, 16, 14); c.fillRect(56, 70, 34, 20); },
-    truck:  c => { c.fillRect(8, 30, 54, 40); c.beginPath(); c.moveTo(64, 40); c.lineTo(80, 40); c.lineTo(92, 56); c.lineTo(92, 70); c.lineTo(64, 70); c.closePath(); c.fill(); c.globalCompositeOperation = 'destination-out'; c.beginPath(); c.arc(26, 72, 10, 0, 7); c.arc(78, 72, 10, 0, 7); c.fill(); c.fillRect(70, 45, 10, 10); c.globalCompositeOperation = 'source-over'; c.beginPath(); c.arc(26, 72, 7, 0, 7); c.fill(); c.beginPath(); c.arc(78, 72, 7, 0, 7); c.fill(); },
-  };
-  if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
-
-  const noktaKur = cv => {
-    const ikon = IKON[cv.dataset.noktalar]; if (!ikon) return;
-    const c = cv.getContext('2d'); let W, H, noktalar = [], fare = null, guc = 0;
-    const olc = () => {
-      const r = cv.getBoundingClientRect(); W = r.width; H = r.height; if (!W) return;
-      cv.width = W * dpr; cv.height = H * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const boy = Math.min(W, H) * .62, ox = (W - boy) / 2 + (cv.classList.contains('noktalar-foto') ? -W * .25 : 0), oy = (H - boy) / 2;
-      const o = d.createElement('canvas'); o.width = W; o.height = H; const oc = o.getContext('2d');
-      oc.fillStyle = oc.strokeStyle = '#fff'; oc.translate(ox, oy); oc.scale(boy / 100, boy / 100); ikon(oc);
-      const veri = oc.getImageData(0, 0, W, H).data, aralik = Math.max(6, Math.round(Math.min(W, H) / 26));
-      noktalar = [];
-      for (let y = aralik / 2; y < H; y += aralik) for (let x = aralik / 2; x < W; x += aralik) {
-        const a = veri[(Math.floor(y) * Math.floor(W) + Math.floor(x)) * 4 + 3] / 255;
-        noktalar.push({ x, y, a, m: Math.hypot(x - W / 2, y - H / 2) });
-      }
-      cv.__aralik = aralik;
+  /* ---------- 10. Giriş slider'ı ---------- */
+  const slider = d.querySelector('[data-slider]');
+  if (slider) {
+    const slaytlar = $$('[data-slayt]', slider), cubuklar = $$('[data-git]', slider);
+    const SURE = 7000; let simdi = 0, zaman = null, durdu = false;
+    slider.style.setProperty('--sure', SURE + 'ms');
+    const git = n => {
+      n = (n + slaytlar.length) % slaytlar.length; if (n === simdi && slaytlar[n].classList.contains('aktif')) return;
+      const eski = slaytlar[simdi];
+      eski.classList.remove('aktif'); eski.classList.add('cikan');
+      setTimeout(() => eski.classList.remove('cikan'), 1350);
+      slaytlar[n].classList.add('aktif');
+      cubuklar.forEach((c, k) => { c.classList.remove('aktif'); c.classList.toggle('gecti', k < n); });
+      void cubuklar[n].offsetWidth; cubuklar[n].classList.add('aktif');
+      simdi = n; ucanHedefle(); kur();
     };
-    olc(); addEventListener('resize', olc);
-    const ana = cv.closest('.kart,.brans-foto') || cv;
+    const kur = () => { clearTimeout(zaman); if (!durdu && !azHareket) zaman = setTimeout(() => git(simdi + 1), SURE); };
+    cubuklar.forEach((c, k) => c.addEventListener('click', () => git(k)));
+    slider.querySelector('[data-onceki]').addEventListener('click', () => git(simdi - 1));
+    slider.querySelector('[data-sonraki]').addEventListener('click', () => git(simdi + 1));
     if (!dokunmatik) {
-      ana.addEventListener('mousemove', e => { const r = cv.getBoundingClientRect(); fare = { x: e.clientX - r.left, y: e.clientY - r.top }; });
-      ana.addEventListener('mouseleave', () => { fare = null; });
+      slider.addEventListener('mouseenter', () => { durdu = true; slider.classList.add('durdu'); clearTimeout(zaman); });
+      slider.addEventListener('mouseleave', () => { durdu = false; slider.classList.remove('durdu'); kur(); });
     }
-    kaydet(cv, { ciz: s => {
-      if (!noktalar.length) return;
-      guc += ((fare ? 1 : 0) - guc) * .08;
-      c.clearRect(0, 0, W, H);
-      const R = cv.__aralik * .5;
-      for (const n of noktalar) {
-        const dalga = .5 + .5 * Math.sin(s * 2.2 - n.m * .045);
-        let r = n.a > .4 ? R * (.55 + .45 * dalga) : R * .13 * (.4 + dalga);
-        let al = n.a > .4 ? .95 : .22 + .12 * dalga;
-        if (guc > .01 && fare) { const u = Math.hypot(n.x - fare.x, n.y - fare.y), etki = Math.max(0, 1 - u / 90) * guc; r += R * .45 * etki; al = Math.min(1, al + etki * .6); }
-        c.globalAlpha = al; c.fillStyle = '#fff';
-        c.beginPath(); c.arc(n.x, n.y, Math.max(.4, r), 0, 6.283); c.fill();
-      }
-      c.globalAlpha = 1;
-    } });
-  };
-  $$('canvas[data-noktalar]').forEach(noktaKur);
+    let x0 = null;
+    slider.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    slider.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) git(simdi + (dx < 0 ? 1 : -1)); x0 = null; });
+    addEventListener('keydown', e => { if (scrollY > innerHeight) return; if (e.key === 'ArrowRight') git(simdi + 1); if (e.key === 'ArrowLeft') git(simdi - 1); });
 
-  /* giriş zeminindeki geniş nokta alanı */
-  $$('canvas[data-alan-noktalar]').forEach(cv => {
-    const c = cv.getContext('2d'); let W, H;
-    const olc = () => { W = cv.offsetWidth; H = cv.offsetHeight; cv.width = W * dpr; cv.height = H * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0); };
-    olc(); addEventListener('resize', olc);
-    const A = 22;
-    kaydet(cv, { ciz: s => {
-      c.clearRect(0, 0, W, H); c.fillStyle = '#b9ccff';
-      const mx = W * .78, my = H * .2;
-      for (let y = A / 2; y < H; y += A) for (let x = A / 2; x < W; x += A) {
-        const u = Math.hypot(x - mx, y - my) / Math.max(W, H);
-        const sol = Math.max(0, 1 - u * 1.9); if (sol <= 0) continue;
-        const dalga = .5 + .5 * Math.sin(s * 1.6 - u * 22);
-        c.globalAlpha = sol * (.18 + .5 * dalga);
-        c.beginPath(); c.arc(x, y, .6 + 1.5 * dalga * sol, 0, 6.283); c.fill();
-      }
-      c.globalAlpha = 1;
+    /* ---------- 11. Uçuşan sigorta türleri ---------- */
+    const alan = slider.querySelector('[data-ucanlar]'), ucanlar = $$('[data-ucan]', alan);
+    const tohum = n => { const x = Math.sin(n * 91.7 + 13.3) * 43758.5; return x - Math.floor(x); };
+    let W = 0, H = 0, fare = { x: 0, y: 0 }, fareH = { x: 0, y: 0 };
+    const olc = () => { const r = alan.getBoundingClientRect(); W = r.width; H = r.height; ucanlar.forEach(u => { u.__w = u.offsetWidth; u.__h = u.offsetHeight; }); };
+    const veri = ucanlar.map((u, k) => ({
+      u, z: .72 + tohum(k + 1) * .46, ph: tohum(k + 7) * 6.28, hz: .35 + tohum(k + 3) * .35,
+      x: 1.4, y: tohum(k + 5), tx: 0, ty: 0,
+    }));
+    let tur = 0;
+    function ucanHedefle() {
+      const one = (slaytlar[simdi].dataset.one || '').split(',');
+      tur++;
+      const onde = veri.filter(v => one.includes(v.u.dataset.ucan)), arka = veri.filter(v => !one.includes(v.u.dataset.ucan));
+      // öne çıkanlar ortada bir yay üzerinde, diğerleri çevreye dağılır
+      onde.forEach((v, k) => { const a = (k + .5) / onde.length; v.tx = .18 + a * .5; v.ty = .28 + Math.sin(a * Math.PI) * .22 + (k % 2) * .08; v.z = 1.12; });
+      const slot = [];
+      for (let k = 0; k < arka.length; k++) { const a = (k / arka.length) * 6.283 + tur * .9; slot.push([.5 + Math.cos(a) * .46, .5 + Math.sin(a) * .44]); }
+      arka.forEach((v, k) => { const [sx, sy] = slot[k]; v.tx = Math.min(.92, Math.max(0, sx + (tohum(k + tur * 3) - .5) * .12)); v.ty = Math.min(.95, Math.max(.02, sy + (tohum(k * 5 + tur) - .5) * .1)); v.z = .7 + tohum(k + tur * 7) * .3; });
+      ucanlar.forEach(u => u.classList.toggle('one', one.includes(u.dataset.ucan)));
+    }
+    window.__ucanHedefle = ucanHedefle;
+    if (!dokunmatik) slider.addEventListener('mousemove', e => { fare.x = e.clientX / innerWidth - .5; fare.y = e.clientY / innerHeight - .5; });
+    addEventListener('resize', olc); olc(); ucanHedefle();
+    kaydet(alan, { ciz: s => {
+      if (!b.classList.contains('hazir')) return;
+      fareH.x += (fare.x - fareH.x) * .05; fareH.y += (fare.y - fareH.y) * .05;
+      veri.forEach((v, k) => {
+        const hiz = azHareket ? 1 : .035;
+        v.x += (v.tx - v.x) * hiz; v.y += (v.ty - v.y) * hiz; v.zs = (v.zs ?? v.z) + (v.z - (v.zs ?? v.z)) * .05;
+        const sal = azHareket ? 0 : 1;
+        const px = v.x * (W - v.u.__w) + Math.sin(s * v.hz + v.ph) * 16 * sal - fareH.x * 60 * v.zs;
+        const py = v.y * (H - v.u.__h) + Math.cos(s * v.hz * .8 + v.ph) * 12 * sal - fareH.y * 40 * v.zs;
+        const rot = Math.sin(s * v.hz * .6 + v.ph) * 3 * sal;
+        v.u.style.transform = `translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0) rotate(${rot.toFixed(2)}deg) scale(${v.zs.toFixed(3)})`;
+        v.u.style.setProperty('--op', Math.min(1, .45 + (v.zs - .7) * 1.4).toFixed(2));
+        v.u.style.zIndex = Math.round(v.zs * 100);
+      });
     } });
-  });
+    window.__sliderBasla = () => { cubuklar[0].classList.add('aktif'); kur(); };
+  }
 
-  /* ---------- 11. Paralaks ve fotoğraf şeridi ---------- */
+  /* ---------- 12. Paralaks ---------- */
   const paralakslar = $$('[data-paralaks]'), iz = d.querySelector('[data-foto-iz]');
   const paralaks = () => {
     const vh = innerHeight;
@@ -260,7 +232,7 @@
 
   requestAnimationFrame(dongu);
 
-  /* ---------- 12. Harita ---------- */
+  /* ---------- 13. Harita ---------- */
   const harita = d.querySelector('[data-harita]');
   if (harita) {
     const lat = +harita.dataset.lat, lng = +harita.dataset.lng;
