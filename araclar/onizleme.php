@@ -3,7 +3,7 @@
 // Kullanım: php onizleme.php <proje> <cikti>
 [$_, $PROJE, $CIKTI] = $argv;
 $CFG = [];
-foreach (['firma', 'branslar', 'gorseller', 'instagram', 'ikonlar', 'slider'] as $c) {
+foreach (['firma', 'branslar', 'gorseller', 'instagram', 'ikonlar', 'slider', 'sss', 'yorumlar', 'sirketler', 'oyun'] as $c) {
     $CFG[$c] = (function ($f) { $env = fn ($k, $d = null) => $d; return eval('?>'.str_replace('env(', '$env(', file_get_contents($f))); })("$PROJE/config/$c.php");
 }
 $GLOBALS['CFG'] = $CFG; $GLOBALS['PROJE'] = $PROJE; $GLOBALS['SAYFA'] = '';
@@ -16,10 +16,10 @@ function url($p = null) { return $p === null ? new class { function current() { 
 function old($k, $d = null) { return $d; }
 function session($k) { return null; }
 function route($n, $p = null) {
-    $m = ['anasayfa' => 'index.html', 'sigortalar' => 'sigortalar.html', 'hakkimizda' => 'hakkimizda.html', 'iletisim' => 'iletisim.html', 'kvkk' => 'kvkk.html', 'teklif' => '#', 'brans' => "sigorta-$p.html"];
+    $m = ['anasayfa' => 'index.html', 'sigortalar' => 'sigortalar.html', 'hakkimizda' => 'hakkimizda.html', 'iletisim' => 'iletisim.html', 'kvkk' => 'kvkk.html', 'hasar' => 'hasar-destek.html', 'sss' => 'sss.html', 'kampanya' => 'kampanya.html', 'teklif' => '#', 'brans' => "sigorta-$p.html"];
     return $m[$n];
 }
-function request() { return new class { function routeIs(...$a) { return in_array($GLOBALS['ROTA'], $a); } }; }
+function request($k = null, $d = null) { if ($k !== null) return $d; return new class { function routeIs(...$a) { return in_array($GLOBALS['ROTA'], $a); } }; }
 if (getenv('DOCS')) { function gorsel($a, $w = 1600) { return "img/$a.jpg"; } }
 require $GLOBALS['PROJE'].'/app/helpers.php';
 
@@ -29,19 +29,20 @@ function derle($s) {
     $s = preg_replace('/\{!!\s*(.+?)\s*!!\}/s', '<?php echo $1; ?>', $s);
     $s = preg_replace('/\{\{\s*(.+?)\s*\}\}/s', '<?php echo e($1); ?>', $s);
     $par = '(\((?:[^()]|(?2))*\))';
-    $s = preg_replace_callback("/@(extends|section|yield|include|foreach|for|if|elseif|isset|checked|error|push|stack)\s*$par/", function ($m) {
+    $s = preg_replace_callback("/@(extends|section|yield|include|foreach|for|if|elseif|isset|checked|selected|error|push|stack)\s*$par/", function ($m) {
         [$_, $d, $a] = $m; $i = substr($a, 1, -1);
         switch ($d) {
             case 'extends': return "<?php [\$__ext] = [$i]; ?>";
             case 'section': return str_contains($i, ',') ? "<?php \$GLOBALS['BOL'][".strtok($i, ',')."] = e(".substr($i, strpos($i, ',') + 1)."); ?>" : "<?php \$__bol[] = $i; ob_start(); ?>";
             case 'yield': return "<?php echo \$GLOBALS['BOL'][".strtok($i, ',')."] ?? ".(str_contains($i, ',') ? 'e('.substr($i, strpos($i, ',') + 1).')' : "''")."; ?>";
             case 'include': return str_contains($i, ',') ? "<?php echo goster(".strtok($i, ',').", ".substr($i, strpos($i, ',') + 1)." + get_defined_vars()); ?>" : "<?php echo goster($i, get_defined_vars()); ?>";
-            case 'foreach': return "<?php \$__ls[] = \$loop ?? null; \$__n = 0; foreach $a: \$loop = (object)['iteration' => ++\$__n, 'index' => \$__n - 1]; ?>";
+            case 'foreach': return "<?php \$__ls[] = \$loop ?? null; \$__n = 0; foreach $a: \$loop = (object)['iteration' => ++\$__n, 'index' => \$__n - 1, 'first' => \$__n === 1]; ?>";
             case 'for': return "<?php for $a: ?>";
             case 'if': return "<?php if $a: ?>";
             case 'elseif': return "<?php elseif $a: ?>";
             case 'isset': return "<?php if (isset($i)): ?>";
             case 'checked': return "<?php if ($i) echo 'checked'; ?>";
+            case 'selected': return "<?php if ($i) echo 'selected'; ?>";
             case 'error': return '<?php if (false): $message = ""; ?>';
             case 'push': return "<?php \$__bol[] = 'yigin_'.$i; ob_start(); ?>";
             case 'stack': return "<?php echo \$GLOBALS['BOL']['yigin_'.$i] ?? ''; ?>";
@@ -72,6 +73,9 @@ yaz('sigortalar.html', 'sigortalar', 'sigortalar');
 yaz('hakkimizda.html', 'hakkimizda', 'hakkimizda');
 yaz('iletisim.html', 'iletisim', 'iletisim');
 yaz('kvkk.html', 'kvkk', 'kvkk');
+yaz('hasar-destek.html', 'hasar', 'hasar');
+yaz('sss.html', 'sss', 'sss');
+yaz('kampanya.html', 'kampanya', 'kampanya');
 yaz('404.html', 'errors.404', '404');
 foreach (config('branslar') as $slug => $b) {
     $dig = array_slice(array_diff_key(config('branslar'), [$slug => 1]), 0, 3, true);

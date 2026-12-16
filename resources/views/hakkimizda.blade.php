@@ -7,24 +7,27 @@
 <section class="bolum">
     <div class="kap ikili">
         <figure class="hak-foto" data-belir>
-            <img src="{{ gorsel('ofis', 1400) }}" alt="Sigorta danışmanlığı görüşmesi" data-paralaks>
+            <img src="{{ gorsel('ekip', 1400) }}" alt="Değişim Sigorta ekibi ve ofisi" data-paralaks>
         </figure>
         <div class="yazi" data-belir>
-            <h2 class="orta" data-kelime>Sigortayı anlaşılır kılmak için buradayız.</h2>
+            <h2 class="orta" data-kelime>{{ config('firma.soz') }}</h2>
             <p>Değişim Sigorta, Karaman'da sigorta aracılık hizmeti veren bir acentedir. Trafik ve kaskodan DASK ve konuta, sağlıktan işyeri, inşaat ve nakliyat poliçelerine kadar bireysel ve kurumsal müşterilerimizin tüm sigorta ihtiyaçlarıyla ilgileniyoruz.</p>
             <p>Amacımız, poliçe seçerken yalnızca fiyata değil, teminata da bakmanızı sağlamak. Birden çok sigorta şirketinin tekliflerini yan yana koyuyor, farkları sade bir dille anlatıyor ve kararı size bırakıyoruz.</p>
-            <p>Poliçe kesildikten sonra da işimiz bitmiyor: yenileme tarihlerini takip ediyor, hasar anında sürecin her adımında yanınızda oluyoruz.</p>
+            <p>Somut olarak: ruhsat fotoğrafınızla teklif hazırlarız, her şirketin taksit seçeneklerini ayrı gösteririz, poliçe bitmeden sizi arar ve hasar dosyanızı eksper raporuna kadar takip ederiz.</p>
         </div>
     </div>
 </section>
 
-<section class="bolum bolum-gri">
+<section class="bolum bolum-beyaz">
     <div class="kap">
-        <div class="ozellikler">
-            <article class="ozellik" data-belir><h3>Şeffaflık</h3><p>Teklifleri teminatlarıyla birlikte gösterir, neyin kapsanıp neyin kapsanmadığını açıkça söyleriz.</p></article>
-            <article class="ozellik" data-belir><h3>Yakınlık</h3><p>Karaman merkezdeki ofisimizde yüz yüze, telefonda ya da mesajla — size hangisi kolaysa.</p></article>
-            <article class="ozellik ozellik-mavi" data-belir><h3>Süreklilik</h3><p>Poliçeniz bitmeden haber veririz. Yıllar boyunca aynı ekip, aynı ilgi.</p><span class="ozellik-dev" data-rulo="{{ count($branslar) }} branş">{{ count($branslar) }} branş</span></article>
-        </div>
+        <p class="ust-baslik" data-belir>Değerlerimiz</p>
+        <ul class="degerler degerler-genis" data-belir>
+            @foreach (config('firma.degerler') as $d)
+                <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.5l4.2 4.2L19 7"/></svg>{{ $d }}</li>
+            @endforeach
+        </ul>
     </div>
 </section>
+@include('partials.noron')
+@include('partials.yorumlar')
 @endsection

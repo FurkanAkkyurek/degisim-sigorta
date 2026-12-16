@@ -9,7 +9,10 @@ Route::get('/sigortalar', [SayfaController::class, 'sigortalar'])->name('sigorta
 Route::get('/sigortalar/{slug}', [SayfaController::class, 'brans'])->name('brans');
 Route::get('/hakkimizda', [SayfaController::class, 'hakkimizda'])->name('hakkimizda');
 Route::get('/iletisim', [SayfaController::class, 'iletisim'])->name('iletisim');
-Route::view('/kvkk', 'kvkk', ['branslar' => config('branslar')])->name('kvkk');
+Route::view('/kvkk', 'kvkk')->name('kvkk');
+Route::view('/hasar-destek', 'hasar')->name('hasar');
+Route::view('/sss', 'sss')->name('sss');
+Route::view('/kampanya', 'kampanya')->name('kampanya');
 
 Route::post('/teklif', [TeklifController::class, 'gonder'])
     ->middleware('throttle:6,1')

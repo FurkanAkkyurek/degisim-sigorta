@@ -22,9 +22,11 @@
             </div>
             <div>
                 <h4>Kurumsal</h4>
+                <a href="{{ route('hasar') }}">Hasar destek</a>
+                <a href="{{ route('sss') }}">Sık sorulan sorular</a>
+                <a href="{{ route('kampanya') }}">Kampanya · Oyna, indirimi kap</a>
                 <a href="{{ route('hakkimizda') }}">Hakkımızda</a>
                 <a href="{{ route('iletisim') }}">İletişim</a>
-                <a href="{{ route('iletisim') }}#teklif">Teklif al</a>
                 <a href="{{ route('kvkk') }}">KVKK aydınlatma metni</a>
             </div>
             <div>

@@ -43,7 +43,7 @@ class SayfaController extends Controller
 
     public function sitemap(): Response
     {
-        $adresler = [route('anasayfa'), route('sigortalar'), route('hakkimizda'), route('iletisim')];
+        $adresler = [route('anasayfa'), route('sigortalar'), route('hasar'), route('sss'), route('kampanya'), route('hakkimizda'), route('iletisim')];
         foreach (array_keys(config('branslar')) as $slug) {
             $adresler[] = route('brans', $slug);
         }
