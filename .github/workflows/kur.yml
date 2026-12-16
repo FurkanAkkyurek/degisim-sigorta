@@ -1,0 +1,22 @@
+name: Paketi aç
+on:
+  push:
+    paths: ['site-paketi.tar.gz']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  ac:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Paketi aç ve kaydet
+        run: |
+          if [ ! -f site-paketi.tar.gz ]; then echo "Paket yok"; exit 0; fi
+          tar xzf site-paketi.tar.gz
+          git rm -q site-paketi.tar.gz
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Değişim Sigorta web sitesi v1.0.0 (Laravel 11) + GitHub Pages önizlemesi"
+          git push
