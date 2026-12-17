@@ -22,3 +22,16 @@ public/img/ig/insaat.jpg https://scontent.cdninstagram.com/v/t51.82787-15/910744
 public/img/ig/kasko.jpg https://scontent.cdninstagram.com/v/t51.82787-15/921436778_17990129055094369_2465280726123128355_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=110&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=JoYthTnnukMQ7kNvwEGx-og&_nc_oc=Adpje3nbec2aBmXsYVJ9qJW0Ya2abXfveZAF_9YUilcJbqlov5zBR8COeIDjXM5tLxiXawwpcCToSLu7-9sR1a9C&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=Jq6GMOOuOTv6_RAFuRuI8A&_nc_ss=79789&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQWRllx94SzOCpVe89G2eJEwaP_h5eDdIqFJ7WSHnAxxog&oe=6B28387A
 public/img/ig/yol-arkadasi.jpg https://scontent.cdninstagram.com/v/t51.75761-15/502751325_17921266305094369_8191026921345391033_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=108&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=PqbJLyXVFqgQ7kNvwEDZd6q&_nc_oc=AdrVfzq7Em2JQSGjHdzL9ZyPYPJRSVM6Z-1koCbETFSCO4X1vqJwZFslqmbu_MqelTKqvWU3oDIaG7MTCIADx_r5&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=Jq6GMOOuOTv6_RAFuRuI8A&_nc_ss=79789&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQX__FscqaDPRg7Kx2S829-NZZEeHI1JIy_6MphYOmCLdQ&oe=6B2851DA
 public/img/ekip.jpg https://images.unsplash.com/photo-1714974528703-e5ad41abc259?auto=format&fm=jpg&fit=crop&w=1800&q=78
+
+# sigorta şirketi simgeleri
+public/img/sirketler/allianz.png https://www.google.com/s2/favicons?domain=allianz.com.tr&sz=128
+public/img/sirketler/anadolusigorta.png https://www.google.com/s2/favicons?domain=anadolusigorta.com.tr&sz=128
+public/img/sirketler/axa.png https://www.google.com/s2/favicons?domain=axa.com&sz=128
+public/img/sirketler/hdisigorta.png https://www.google.com/s2/favicons?domain=hdisigorta.com.tr&sz=128
+public/img/sirketler/turkiyesigorta.png https://www.google.com/s2/favicons?domain=turkiyesigorta.com.tr&sz=128
+public/img/sirketler/mapfre.png https://www.google.com/s2/favicons?domain=mapfre.com.tr&sz=128
+public/img/sirketler/raysigorta.png https://www.google.com/s2/favicons?domain=raysigorta.com.tr&sz=128
+public/img/sirketler/quicksigorta.png https://www.google.com/s2/favicons?domain=quicksigorta.com&sz=128
+public/img/sirketler/neova.png https://www.google.com/s2/favicons?domain=neova.com.tr&sz=128
+public/img/sirketler/bereketsigorta.png https://www.google.com/s2/favicons?domain=bereketsigorta.com.tr&sz=128
+public/img/sirketler/unicosigorta.png https://www.google.com/s2/favicons?domain=unicosigorta.com.tr&sz=128

@@ -1407,3 +1407,16 @@ html,body{overflow-x:clip}
 @media (max-width:620px){ .sirket{height:68px;padding:0 22px 0 12px;border-radius:20px} .sirket i{width:42px;height:42px;font-size:1.05rem;border-radius:13px} .sirket b{font-size:1.02rem} .sirket-merkez{width:90px;height:90px;margin:-45px 0 0 -45px} .sm-logo{width:72px;height:72px;border-radius:22px} .sm-logo img{width:42px;height:42px} }
 @media (prefers-reduced-motion:reduce){ .sirket-ic,.sm-halka{animation:none} }
 @media (max-width:620px){ .sirket-merkez{display:none} }
+/* v1.4.1 açık tema + logolar: koyu teklif bölümünden ayrılır */
+.sirketler-acik{background:linear-gradient(180deg,#fff 0%,var(--zemin) 100%);color:var(--yazi);border-top:1px solid var(--cizgi);border-bottom:1px solid var(--cizgi)}
+.sirketler-acik::before{background-image:radial-gradient(rgba(11,42,107,.09) 1px,transparent 1px)}
+.sirketler-acik .buyuk{color:var(--l900)}
+.sirketler-acik .sirket-yan p{color:var(--soluk)}
+.sirketler-acik .sirket{background:#fff;border-color:var(--cizgi);backdrop-filter:none;box-shadow:0 18px 36px -30px rgba(3,11,34,.5)}
+.sirketler-acik .sirket b{color:var(--l900)}
+.sirketler-acik .sirket:hover{border-color:var(--vurgu);box-shadow:0 30px 50px -30px rgba(3,11,34,.55)}
+.sirket-logo{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:#fff;border:1px solid var(--cizgi);font-weight:700;color:var(--marka);overflow:hidden;transition:transform .45s var(--ease-o)}
+.sirket-logo img{width:40px;height:40px;object-fit:contain;filter:none!important;opacity:1!important}
+.sirket:hover .sirket-logo{transform:rotate(-6deg) scale(1.08)}
+.sirketler-acik .sm-logo{box-shadow:0 0 0 8px rgba(227,182,94,.22),0 30px 60px -24px rgba(3,11,34,.45)}
+@media (max-width:620px){ .sirket-logo{width:44px;height:44px;border-radius:13px} .sirket-logo img{width:32px;height:32px} }

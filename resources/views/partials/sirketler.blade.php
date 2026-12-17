@@ -1,7 +1,7 @@
 @php($sirketler = config('sirketler'))
 @if (count($sirketler))
 @php($yari = (int) ceil(count($sirketler) / 2))
-<section class="sirketler" aria-labelledby="sirketler-baslik">
+<section class="sirketler sirketler-acik" aria-labelledby="sirketler-baslik">
     <div class="kap sirket-ust">
         <div>
             <p class="ust-baslik" data-belir>Çalıştığımız şirketler</p>
@@ -25,7 +25,7 @@
                         @foreach ($sira as $f)
                             <span class="sirket" style="--r: {{ $f['renk'] ?? '#0b2a6b' }}">
                                 @if (! empty($f['logo']))
-                                    <img src="{{ asset('img/'.$f['logo']) }}" alt="" loading="lazy">
+                                    <span class="sirket-logo"><img src="{{ asset('img/'.$f['logo']) }}" alt="" loading="lazy" onerror="this.parentNode.textContent='{{ mb_substr($f['ad'], 0, 1) }}'"></span><b>{{ $f['ad'] }}</b>
                                 @else
                                     <i>{{ mb_substr($f['ad'], 0, 1) }}</i><b>{{ $f['ad'] }}</b>
                                 @endif
