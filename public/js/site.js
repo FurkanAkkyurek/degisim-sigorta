@@ -472,8 +472,10 @@
       c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
       // düğüm etiketleri
       dugumler.forEach(el => {
-        const x = el.__x + Math.sin(s * .8 + el.__ph) * 6, y = el.__y + Math.cos(s * .7 + el.__ph) * 5;
-        el.style.transform = `translate3d(${(x - el.offsetWidth / 2).toFixed(1)}px,${(y - el.offsetHeight / 2).toFixed(1)}px,0)`;
+        const ew = el.offsetWidth, m = 8;
+        let x = el.__x + Math.sin(s * .8 + el.__ph) * 6; const y = el.__y + Math.cos(s * .7 + el.__ph) * 5;
+        x = Math.max(ew / 2 + m, Math.min(W - ew / 2 - m, x)); // etiket ekrandan taşmasın
+        el.style.transform = `translate3d(${(x - ew / 2).toFixed(1)}px,${(y - el.offsetHeight / 2).toFixed(1)}px,0)`;
       });
       requestAnimationFrame(ciz);
     };
@@ -489,7 +491,7 @@
     const detaylar = $$('[data-raf-detay]', kok), zaman = $$('[data-raf-git]', kok);
     let idx = 0, oto = null, el = false;
     const yerles = () => {
-      const dar = innerWidth < 620, kapak = dar ? 170 : 210, sirt = dar ? 44 : 56, ara = dar ? 6 : 10;
+      const dar = innerWidth < 620, kapak = dar ? 230 : 310, sirt = dar ? 54 : 78, ara = dar ? 7 : 12;
       kasetler.forEach((k, i) => {
         let o = i - idx; const n = kasetler.length;
         if (o > n / 2) o -= n; if (o < -n / 2) o += n;
@@ -839,5 +841,52 @@
   document.querySelectorAll('.dil-sec a').forEach(a => {
     a.href = kok + (a.lang === 'en' ? 'en/' + tr : tr) + location.search + location.hash;
     a.classList.toggle('secili', (a.lang === 'en') === en);
+  });
+})();
+
+/* ---------- v1.5 Teklif formu: ruhsat / poliçe fotoğrafı ekleme ---------- */
+(() => {
+  const en = document.documentElement.lang === 'en';
+  const EN_FAZLA = 3, BOYUT = 8 * 1024 * 1024;
+  document.querySelectorAll('[data-foto-alan]').forEach(alan => {
+    const input = alan.querySelector('[data-foto-input]'), kutu = alan.querySelector('[data-foto-kutu]');
+    const liste = alan.querySelector('[data-foto-liste]'), uyari = alan.querySelector('[data-foto-uyari]');
+    if (!input || typeof DataTransfer === 'undefined') return;
+    let dosyalar = [];
+    const uyar = m => { uyari.textContent = m || ''; uyari.hidden = !m; };
+    const esitle = () => {
+      const dt = new DataTransfer(); dosyalar.forEach(f => dt.items.add(f)); input.files = dt.files;
+      liste.innerHTML = '';
+      dosyalar.forEach((f, i) => {
+        const k = document.createElement('div'); k.className = 'foto-oge';
+        if (f.type.startsWith('image/')) {
+          const img = document.createElement('img'); img.alt = ''; img.src = URL.createObjectURL(f);
+          img.onload = () => URL.revokeObjectURL(img.src); k.appendChild(img);
+        } else {
+          const s = document.createElement('span'); s.className = 'foto-pdf'; s.textContent = 'PDF'; k.appendChild(s);
+        }
+        const ad = document.createElement('small'); ad.textContent = f.name; k.appendChild(ad);
+        const sil = document.createElement('button'); sil.type = 'button'; sil.className = 'foto-sil';
+        sil.setAttribute('aria-label', (en ? 'Remove ' : 'Kaldır: ') + f.name); sil.textContent = '×';
+        sil.addEventListener('click', () => { dosyalar.splice(i, 1); uyar(''); esitle(); });
+        k.appendChild(sil); liste.appendChild(k);
+      });
+      kutu.classList.toggle('dolu', dosyalar.length > 0);
+      kutu.hidden = dosyalar.length >= EN_FAZLA;
+    };
+    const ekle = yeni => {
+      let m = '';
+      [...yeni].forEach(f => {
+        if (!/^image\//.test(f.type) && f.type !== 'application/pdf' && !/\.(heic|heif)$/i.test(f.name)) { m = en ? 'Only photos or PDF files can be added.' : 'Yalnızca fotoğraf ya da PDF ekleyebilirsiniz.'; return; }
+        if (f.size > BOYUT) { m = en ? 'Each file can be up to 8 MB.' : 'Her dosya en fazla 8 MB olabilir.'; return; }
+        if (dosyalar.length >= EN_FAZLA) { m = en ? 'You can add up to 3 files.' : 'En fazla 3 dosya ekleyebilirsiniz.'; return; }
+        dosyalar.push(f);
+      });
+      uyar(m); esitle();
+    };
+    input.addEventListener('change', () => { const f = [...input.files]; ekle(f.filter(x => !dosyalar.includes(x))); });
+    ['dragenter', 'dragover'].forEach(t => kutu.addEventListener(t, e => { e.preventDefault(); kutu.classList.add('surukle'); }));
+    ['dragleave', 'drop'].forEach(t => kutu.addEventListener(t, e => { e.preventDefault(); kutu.classList.remove('surukle'); }));
+    kutu.addEventListener('drop', e => ekle(e.dataTransfer.files));
   });
 })();

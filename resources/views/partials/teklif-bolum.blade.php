@@ -8,6 +8,7 @@
             <div class="cta-kartlar" data-belir>
                 <div class="cta-k"><span>@include('partials.ikon', ['ad' => 'shield'])</span><div><b>Ücretsiz, bağlayıcı değil</b><small>Teklif almak hiçbir yükümlülük getirmez</small></div></div>
                 <div class="cta-k"><span>@include('partials.ikon', ['ad' => 'car'])</span><div><b>Birden çok şirket</b><small>Fiyat, teminat ve taksit yan yana</small></div></div>
+                <div class="cta-k cta-k-foto"><span>@include('partials.ikon', ['ad' => 'kamera'])</span><div><b>Fotoğrafla teklif</b><small>Ruhsat ya da poliçe resminizi forma ekleyin, gerisini biz yapalım</small></div></div>
                 <div class="cta-k"><span>@include('partials.ikon', ['ad' => 'heart'])</span><div><b>Aynı gün dönüş</b><small>Çalışma saatleri içinde sizi ararız</small></div></div>
             </div>
             <div class="cta-hizli" data-belir>

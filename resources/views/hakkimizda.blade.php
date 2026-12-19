@@ -37,14 +37,40 @@
     </div>
 </section>
 
+@include('partials.noron', [
+    'noronUst' => 'Neden biz',
+    'noronBaslik' => 'Neden Değişim Sigorta?',
+    'noronAciklama' => 'Hepsi tek merkezde: teklif, poliçe, yenileme ve hasar. Bir maddenin üzerine gelin, size ne kazandırdığını görün.',
+    'noronDugumler' => [
+        ['ikon' => 'liste', 'ad' => 'Tek listede karşılaştırma', 'mobil' => 'Karşılaştırma', 'kisa' => 'Aynı teminat için şirketlerin fiyatlarını yan yana görürsünüz.'],
+        ['ikon' => 'kamera', 'ad' => 'Fotoğrafla teklif', 'mobil' => 'Fotoğrafla', 'kisa' => 'Ruhsat ya da poliçe fotoğrafı yeter; evrak getirmenize gerek yok.'],
+        ['ikon' => 'yenile', 'ad' => 'Yenileme bizden', 'mobil' => 'Yenileme', 'kisa' => 'Poliçe bitmeden arar, yeni teklifleri getiririz.'],
+        ['ikon' => 'dosya', 'ad' => 'Hasar dosyası takibi', 'mobil' => 'Hasar takibi', 'kisa' => 'İhbardan ödemeye kadar eksper ve servis sürecini izleriz.'],
+        ['ikon' => 'etiket', 'ad' => 'Ücretsiz teklif', 'mobil' => 'Ücretsiz', 'kisa' => 'Teklif almak ve karşılaştırmak ücretsizdir.'],
+        ['ikon' => 'kart', 'ad' => 'Taksit seçenekleri', 'mobil' => 'Taksit', 'kisa' => 'Her şirketin taksit seçeneklerini ayrı ayrı gösteririz.'],
+        ['ikon' => 'bina', 'ad' => 'Güçlü şirketler', 'mobil' => 'Şirketler', 'kisa' => 'Türkiye\'nin önde gelen sigorta şirketlerini temsil ediyoruz.'],
+        ['ikon' => 'mesaj', 'ad' => 'WhatsApp hattı', 'mobil' => 'WhatsApp', 'kisa' => '444 88 49\'a yazın; sorunuzu mesajla çözelim.'],
+    ],
+])
+
 <section class="bolum bolum-beyaz">
     <div class="kap">
         <div class="bolum-bas bolum-bas-yatay">
             <div><p class="ust-baslik" data-belir>Değerlerimiz</p><h2 class="buyuk" data-kelime>Bize neden güvenebilirsiniz?</h2></div>
         </div>
         <div class="degerler-izgara">
-            @foreach ([['shield', 'Ulaşılabilir', 'Telefon, WhatsApp ya da ofis: hangisi kolaysa oradan ulaşın.'], ['heart', 'Bilgili', 'Teminatları ve şartları sade bir dille anlatırız.'], ['house', 'Sorumluluk sahibi', 'Poliçe kesildikten sonra da yenileme ve hasarda yanınızdayız.'], ['crane', 'Operasyonel gücü yüksek', 'Teklif, poliçe ve hasar işlemlerini hızlı yürütürüz.'], ['family', 'Temsil gücü yüksek', 'Hasarda ve itirazlarda hakkınızı savunuruz.'], ['truck', 'Güçlü şirketlerin temsilcisi', 'Birden çok sigorta şirketinin teklifini tek yerden alırsınız.']] as [$ik, $b, $a])
-                <article class="deger" data-belir><span>@include('partials.ikon', ['ad' => $ik])</span><h3>{{ $b }}</h3><p>{{ $a }}</p></article>
+            @foreach ([
+                ['shield', 'Ulaşılabilir', 'Telefon, WhatsApp ya da ofis: hangisi kolaysa oradan ulaşın.', 'aile-araba'],
+                ['heart', 'Bilgili', 'Teminatları ve şartları sade bir dille anlatırız.', 'danisman'],
+                ['house', 'Sorumluluk sahibi', 'Poliçe kesildikten sonra da yenileme ve hasarda yanınızdayız.', 'aile-ev'],
+                ['crane', 'Operasyonel gücü yüksek', 'Teklif, poliçe ve hasar işlemlerini hızlı yürütürüz.', 'isyeri'],
+                ['family', 'Temsil gücü yüksek', 'Hasarda ve itirazlarda hakkınızı savunuruz.', 'ofis'],
+                ['truck', 'Güçlü şirketlerin temsilcisi', 'Birden çok sigorta şirketinin teklifini tek yerden alırsınız.', 'yol'],
+            ] as [$ik, $b, $a, $g])
+                <article class="deger" data-belir tabindex="0">
+                    <img class="deger-foto" src="{{ gorsel($g, 900) }}" alt="" loading="lazy">
+                    <span>@include('partials.ikon', ['ad' => $ik])</span><h3>{{ $b }}</h3><p>{{ $a }}</p>
+                </article>
             @endforeach
         </div>
     </div>

@@ -1,5 +1,5 @@
 @php($secili = old('brans', $secili ?? request('brans', 'kasko')))
-<form class="teklif-form" method="POST" action="{{ route('teklif') }}" id="teklif" data-teklif-form novalidate>
+<form class="teklif-form" method="POST" action="{{ route('teklif') }}" id="teklif" enctype="multipart/form-data" data-teklif-form novalidate>
     @csrf
     @if (session('teklif_ok'))
         <div class="form-ok" role="status">
@@ -44,6 +44,18 @@
             <span>Not <small>(isteğe bağlı — plaka, adres, metrekare…)</small></span>
             <textarea name="not" rows="2" maxlength="600">{{ old('not') }}</textarea>
         </label>
+        <div class="alan alan-genis alan-foto" data-foto-alan>
+            <span>Ruhsat / poliçe fotoğrafı <small>(isteğe bağlı — en fazla 3 dosya)</small></span>
+            <label class="foto-kutu" data-foto-kutu>
+                <input type="file" name="foto[]" accept="image/*,.pdf" multiple data-foto-input>
+                <span class="foto-ikon">@include('partials.ikon', ['ad' => 'kamera'])</span>
+                <span class="foto-metin"><b>Ruhsat resminizi atın</b><small>Fotoğraf çekin ya da galeriden seçin · JPG, PNG, PDF · en fazla 8 MB</small></span>
+            </label>
+            <div class="foto-liste" data-foto-liste></div>
+            <em class="foto-uyari" data-foto-uyari hidden></em>
+            @error('foto')<em>{{ $message }}</em>@enderror
+            @error('foto.*')<em>{{ $message }}</em>@enderror
+        </div>
         <div class="alan alan-genis alan-kod" data-kod-alan hidden>
             <span>Kampanya kodunuz</span>
             <input type="text" name="kod" value="{{ old('kod', request('kod')) }}" readonly data-kod-input>
