@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;background:#030b22}
+  svg{display:block;width:1000px;height:1250px}
+  .hdi{font-family:"Archivo Black","Fira Sans";font-weight:900}
+  .sans{font-family:"Fira Sans","DM Sans",sans-serif}
+</style></head><body>
+<svg viewBox="0 0 1000 1250" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="zemin" cx="50%" cy="38%" r="75%">
+      <stop offset="0" stop-color="#1b3f8f"/>
+      <stop offset=".45" stop-color="#0b2a6b"/>
+      <stop offset="1" stop-color="#030b22"/>
+    </radialGradient>
+    <radialGradient id="spot" cx="50%" cy="40%" r="50%">
+      <stop offset="0" stop-color="#8fb4ff" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#8fb4ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cam" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5d6676" stop-opacity=".92"/>
+      <stop offset=".5" stop-color="#3a414d" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#22272f" stop-opacity=".95"/>
+    </linearGradient>
+    <linearGradient id="kenar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset=".35" stop-color="#cfd8e6" stop-opacity=".35"/>
+      <stop offset=".7" stop-color="#ffffff" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#9fb2cf" stop-opacity=".7"/>
+    </linearGradient>
+    <linearGradient id="parilti" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="vida" cx="35%" cy="30%" r="70%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".35" stop-color="#d9dee6"/>
+      <stop offset=".75" stop-color="#8c95a3"/>
+      <stop offset="1" stop-color="#4b525d"/>
+    </radialGradient>
+    <linearGradient id="kaide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a3140"/>
+      <stop offset="1" stop-color="#0d1018"/>
+    </linearGradient>
+    <linearGradient id="kaideUst" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3a4354"/>
+      <stop offset=".5" stop-color="#6b778c"/>
+      <stop offset="1" stop-color="#3a4354"/>
+    </linearGradient>
+    <filter id="yumusak" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="gölge" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="kazima" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="b"/>
+      <feOffset dx="0" dy="1.5" result="o"/>
+      <feFlood flood-color="#000" flood-opacity=".45"/>
+      <feComposite in2="o" operator="in" result="s"/>
+      <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="disk"><circle cx="500" cy="560" r="360"/></clipPath>
+  </defs>
+
+  <!-- zemin -->
+  <rect width="1000" height="1250" fill="url(#zemin)"/>
+  <rect width="1000" height="1250" fill="url(#spot)"/>
+  <g opacity=".5">
+    <circle cx="140" cy="220" r="26" fill="#6d95ff" opacity=".18" filter="url(#yumusak)"/>
+    <circle cx="880" cy="300" r="40" fill="#e3b65e" opacity=".16" filter="url(#yumusak)"/>
+    <circle cx="820" cy="1000" r="34" fill="#6d95ff" opacity=".14" filter="url(#yumusak)"/>
+    <circle cx="170" cy="960" r="30" fill="#e3b65e" opacity=".12" filter="url(#yumusak)"/>
+  </g>
+
+  <!-- kaide gölgesi -->
+  <ellipse cx="500" cy="1010" rx="330" ry="34" fill="#000" opacity=".55" filter="url(#gölge)"/>
+  <!-- kaide -->
+  <rect x="250" y="930" width="500" height="70" rx="10" fill="url(#kaide)"/>
+  <rect x="250" y="930" width="500" height="8" rx="4" fill="url(#kaideUst)" opacity=".9"/>
+  <rect x="380" y="905" width="240" height="32" rx="6" fill="#1a1f2a"/>
+  <rect x="380" y="905" width="240" height="5" rx="2.5" fill="#5b667a" opacity=".8"/>
+
+  <!-- disk gölgesi (arkadaki ışık) -->
+  <circle cx="500" cy="560" r="380" fill="#9cc0ff" opacity=".12" filter="url(#yumusak)"/>
+
+  <!-- cam disk -->
+  <circle cx="500" cy="560" r="360" fill="url(#cam)"/>
+  <g clip-path="url(#disk)">
+    <!-- iç yansımalar -->
+    <rect x="-200" y="250" width="1400" height="120" fill="url(#parilti)" transform="rotate(-28 500 560)"/>
+    <rect x="-200" y="780" width="1400" height="60" fill="url(#parilti)" transform="rotate(-28 500 560)" opacity=".7"/>
+    <ellipse cx="370" cy="330" rx="260" ry="120" fill="#fff" opacity=".07" transform="rotate(-25 370 330)"/>
+  </g>
+  <!-- kenar ve kalınlık -->
+  <circle cx="500" cy="560" r="360" fill="none" stroke="url(#kenar)" stroke-width="7"/>
+  <circle cx="500" cy="560" r="350" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+  <path d="M 230 330 A 360 360 0 0 1 520 200" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- vidalar -->
+  <g>
+    <circle cx="190" cy="560" r="24" fill="#1c2029" opacity=".6"/>
+    <circle cx="190" cy="556" r="21" fill="url(#vida)"/>
+    <circle cx="810" cy="560" r="24" fill="#1c2029" opacity=".6"/>
+    <circle cx="810" cy="556" r="21" fill="url(#vida)"/>
+  </g>
+
+  <!-- kazınmış yazılar -->
+  <g filter="url(#kazima)" fill="#eef2f8" text-anchor="middle">
+    <text x="500" y="455" class="hdi" font-size="150" letter-spacing="2" fill-opacity=".93">HDI</text>
+    <text x="500" y="520" class="sans" font-size="44" font-weight="500" letter-spacing="14" fill-opacity=".9">SİGORTA</text>
+    <rect x="430" y="565" width="140" height="2" fill-opacity=".45"/>
+    <text x="500" y="632" class="sans" font-size="40" font-weight="600" fill-opacity=".92">2022</text>
+    <text x="500" y="702" class="sans" font-size="46" font-weight="600" fill-opacity=".92">Karaman İl Şampiyonu</text>
+    <text x="500" y="770" class="sans" font-size="44" font-weight="700" fill-opacity=".95">Karaman Değişim Sigorta</text>
+  </g>
+</svg>
+</body></html>
