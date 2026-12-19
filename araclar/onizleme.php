@@ -12,7 +12,7 @@ function config($k, $d = null) { $v = $GLOBALS['CFG']; foreach (explode('.', $k)
 function e($s) { return htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8'); }
 function asset($p) { return $p; }
 function public_path($p) { return $GLOBALS['PROJE'].'/public/'.$p; }
-function url($p = null) { return $p === null ? new class { function current() { return 'https://degisimsigorta.com.tr/'; } } : $p; }
+function url($p = null) { return $p === null ? new class { function current() { return 'https://karamandegisimsigorta.com/'; } } : $p; }
 function old($k, $d = null) { return $d; }
 function session($k) { return null; }
 function route($n, $p = null) {

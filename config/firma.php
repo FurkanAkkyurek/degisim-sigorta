@@ -14,7 +14,7 @@ return [
     'slogan'    => "Karaman'da trafik, kasko, DASK, konut ve sağlık sigortası",
     'soz'       => 'Acente değil, yol arkadaşı.',
     'soz2'      => 'Siz sorun, biz yanınızda olalım.',
-    'web'       => 'degisimsigorta.com',
+    'web'       => 'karamandegisimsigorta.com',
 
     // Instagram paylaşımlarındaki değerler
     'degerler'  => ['Ulaşılabilir', 'Bilgili', 'Sorumluluk sahibi', 'Operasyonel gücü yüksek', 'Temsil gücü yüksek', 'Dünyanın en büyük şirketlerinin temsilcisi'],
