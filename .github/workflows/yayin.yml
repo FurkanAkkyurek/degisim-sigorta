@@ -17,10 +17,13 @@ jobs:
           ref: main
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.2'
+          php-version: '8.2'  # hosting'te 8.2+ olmalı
           tools: composer:v2
       - name: Kütüphaneleri kur
-        run: composer install --no-dev --optimize-autoloader --no-interaction --no-progress
+        run: |
+          # yalnızca canlıda gereken paketler (geliştirme paketlerini çözme)
+          php -r '$j=json_decode(file_get_contents("composer.json"),true); unset($j["require-dev"]); file_put_contents("composer.json", json_encode($j, JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE));'
+          composer install --no-dev --optimize-autoloader --no-interaction --no-progress
       - name: Zip hazırla
         run: |
           rm -rf docs .github tests node_modules .git
