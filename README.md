@@ -1,4 +1,4 @@
-# Değişim Sigorta — web sitesi (Laravel 11)
+# Değişim Sigorta — web sitesi (Laravel 12)
 
 Fuli Creative için hazırlanmıştır. Veritabanı gerektirmez.
 
