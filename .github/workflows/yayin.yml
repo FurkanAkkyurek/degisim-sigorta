@@ -1,0 +1,36 @@
+name: Yayın paketi
+# Siteyi kütüphaneleriyle (vendor) birlikte hosting'e yüklenecek tek zip olarak hazırlar
+# ve "yayin" sürümüne (Releases) koyar: .../releases/download/yayin/site.zip
+on:
+  workflow_run:
+    workflows: ['Görselleri indir']
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  paket:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: composer:v2
+      - name: Kütüphaneleri kur
+        run: composer install --no-dev --optimize-autoloader --no-interaction --no-progress
+      - name: Zip hazırla
+        run: |
+          rm -rf docs .github tests node_modules .git
+          rm -f storage/logs/*.log
+          zip -qr ../site.zip . -x '.env'
+          ls -la ../site.zip
+      - name: Sürüme yükle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete yayin --yes --cleanup-tag -R "$GITHUB_REPOSITORY" || true
+          gh release create yayin ../site.zip -R "$GITHUB_REPOSITORY" --target main \
+            --title "Yayın paketi" --notes "Otomatik hazırlanır. Hosting'e kur.php ile kurulur."
