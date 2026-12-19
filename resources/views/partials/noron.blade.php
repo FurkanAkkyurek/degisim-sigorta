@@ -11,9 +11,7 @@
     <div class="noron" data-noron>
         <canvas data-noron-tuval aria-hidden="true"></canvas>
         <div class="noron-merkez">
-            <span class="noron-logo">@include('partials.logo-isaret')</span>
-            <b>Değişim Sigorta</b>
-            <span>{{ config('firma.soz') }}</span>
+            <span class="noron-logo" role="img" aria-label="Değişim Sigorta">@include('partials.logo-isaret')</span>
         </div>
         @foreach ($noronDugumler as $d)
             @if (! empty($d['link']))

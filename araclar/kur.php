@@ -106,9 +106,17 @@ $ht = <<<HT
     Require all granted
 </FilesMatch>
 HT;
-if (!is_file(HEDEF . '/.htaccess') || strpos(file_get_contents(HEDEF . '/.htaccess'), 'kur.php') !== false) {
+$eski = is_file(HEDEF . '/.htaccess') ? file_get_contents(HEDEF . '/.htaccess') : '';
+if (strpos($eski, '(kur.php oluşturdu)') === false) {
+    if ($eski !== '') {
+        copy(HEDEF . '/.htaccess', HEDEF . '/.htaccess.hosting-yedek');
+        $y("Hosting'in mevcut .htaccess içeriği (korunuyor, yedek: .htaccess.hosting-yedek):\n" . $eski);
+        $ht .= "\n\n# --- hosting'in önceki ayarları (PHP sürümü vb.) ---\n" . $eski;
+    }
     file_put_contents(HEDEF . '/.htaccess', $ht);
     $y('Kök .htaccess yazıldı.');
+} else {
+    $y('Kök .htaccess zaten hazır.');
 }
 
 // 7) İzinler ve önbellek temizliği
